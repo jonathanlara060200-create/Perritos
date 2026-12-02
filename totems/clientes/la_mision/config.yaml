@@ -15,7 +15,7 @@ totem:
     - {icono: "facebook", url: "https://www.facebook.com/mision.merida.2025/"}
   colores:                     # solo filamentos del taller
     logo: "verde"
-    hoja: "beige"
+    hoja: "rojo"
     panel: "blanco"
     borde_panel: "verde"
     pinos: "verde"
