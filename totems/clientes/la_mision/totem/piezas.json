@@ -15,13 +15,7 @@
   "objeto": "panel_hoja",
   "pieza": "1_panel",
   "color": "rojo",
-  "caras": 10018
- },
- {
-  "objeto": "panel_texto_negro",
-  "pieza": "1_panel",
-  "color": "negro",
-  "caras": 21392
+  "caras": 10118
  },
  {
   "objeto": "panel_espalda_texto",
