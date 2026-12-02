@@ -1,0 +1,140 @@
+[
+ {
+  "objeto": "panel",
+  "pieza": "1_panel",
+  "color": "verde",
+  "caras": 160000
+ },
+ {
+  "objeto": "panel_blanco",
+  "pieza": "1_panel",
+  "color": "blanco",
+  "caras": 160000
+ },
+ {
+  "objeto": "panel_hoja",
+  "pieza": "1_panel",
+  "color": "rojo",
+  "caras": 10018
+ },
+ {
+  "objeto": "panel_texto_negro",
+  "pieza": "1_panel",
+  "color": "negro",
+  "caras": 21392
+ },
+ {
+  "objeto": "panel_espalda_texto",
+  "pieza": "1_panel",
+  "color": "blanco",
+  "caras": 160000
+ },
+ {
+  "objeto": "pinos_copa",
+  "pieza": "3_pinos",
+  "color": "verde",
+  "caras": 160000
+ },
+ {
+  "objeto": "pinos_tronco",
+  "pieza": "3_pinos",
+  "color": "negro",
+  "caras": 22844
+ },
+ {
+  "objeto": "rodaja_lengueta",
+  "pieza": "3_rodaja",
+  "color": "negro",
+  "caras": 14520
+ },
+ {
+  "objeto": "rodaja",
+  "pieza": "3_rodaja",
+  "color": "beige",
+  "caras": 160000
+ },
+ {
+  "objeto": "rodaja_corteza",
+  "pieza": "3_rodaja",
+  "color": "negro",
+  "caras": 56742
+ },
+ {
+  "objeto": "rodaja_anillos",
+  "pieza": "3_rodaja",
+  "color": "negro",
+  "caras": 47880
+ },
+ {
+  "objeto": "hoja_roja",
+  "pieza": "3_hoja_roja",
+  "color": "rojo",
+  "caras": 33842
+ },
+ {
+  "objeto": "hoja_verde",
+  "pieza": "3_hoja_verde",
+  "color": "verde",
+  "caras": 18426
+ },
+ {
+  "objeto": "base",
+  "pieza": "4_base",
+  "color": "verde",
+  "caras": 160000
+ },
+ {
+  "objeto": "base_texto",
+  "pieza": "4_base",
+  "color": "blanco",
+  "caras": 21846
+ },
+ {
+  "objeto": "boton_whatsapp",
+  "pieza": "5_boton_whatsapp",
+  "color": "verde",
+  "caras": 160000
+ },
+ {
+  "objeto": "boton_whatsapp_icono",
+  "pieza": "5_boton_whatsapp",
+  "color": "blanco",
+  "caras": 28098
+ },
+ {
+  "objeto": "cubo_whatsapp",
+  "pieza": "6_cubo_whatsapp",
+  "color": "blanco",
+  "caras": 160000
+ },
+ {
+  "objeto": "cubo_whatsapp_icono",
+  "pieza": "6_cubo_whatsapp",
+  "color": "verde",
+  "caras": 22366
+ },
+ {
+  "objeto": "boton_facebook",
+  "pieza": "5_boton_facebook",
+  "color": "azul_cielo",
+  "caras": 160000
+ },
+ {
+  "objeto": "boton_facebook_icono",
+  "pieza": "5_boton_facebook",
+  "color": "blanco",
+  "caras": 60428
+ },
+ {
+  "objeto": "cubo_facebook",
+  "pieza": "6_cubo_facebook",
+  "color": "blanco",
+  "caras": 160000
+ },
+ {
+  "objeto": "cubo_facebook_icono",
+  "pieza": "6_cubo_facebook",
+  "color": "azul_cielo",
+  "caras": 47932
+ }
+]

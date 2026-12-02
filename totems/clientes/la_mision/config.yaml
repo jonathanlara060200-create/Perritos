@@ -3,6 +3,7 @@ negocio:
   nombre: "Grupo Forestal La Misión"
   logo_texto: "MISIÓN"
   ciudad: "Mérida, Yucatán"
+  texto_ubicacion: ""          # el dueño pidió no poner ubicación (alternativa: "Guadalajara, Jalisco")
   instagram: "https://www.instagram.com/mision_merida/"
   facebook: "https://www.facebook.com/mision.merida.2025/"
   whatsapp: "https://wa.me/523340300011"

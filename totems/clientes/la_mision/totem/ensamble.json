@@ -1,0 +1,17 @@
+{
+ "choques_mm2": {
+  "pinos × rodaja": 0.0,
+  "pinos × hoja_roja": 0.0,
+  "pinos × hoja_verde": 0.0,
+  "rodaja × hoja_roja": 0.0,
+  "rodaja × hoja_verde": 0.0,
+  "hoja_roja × hoja_verde": 0.0
+ },
+ "pernos_panel": [
+  {
+   "x": 46.2,
+   "y": 56.9,
+   "d": 3.0
+  }
+ ]
+}
