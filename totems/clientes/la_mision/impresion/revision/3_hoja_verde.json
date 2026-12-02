@@ -1,0 +1,136 @@
+{
+ "file": "/home/user/Perritos/totems/clientes/la_mision/impresion/stl/3_hoja_verde/3_hoja_verde__verde__hoja_verde.stl",
+ "process": "fdm",
+ "triangles": 48324,
+ "vertices": 24164,
+ "scale": 1.0,
+ "dims_mm": [
+  31.92,
+  12.36,
+  2.6
+ ],
+ "parts": 1,
+ "closed_parts": 1,
+ "empty_parts": 0,
+ "open_edges": 0,
+ "nonmanifold_edges": 0,
+ "inconsistent_edges": 0,
+ "nonmanifold_vertices": 0,
+ "self_intersecting_pairs": 0,
+ "intersecting_part_pairs": 0,
+ "floating_parts": 0,
+ "floating": [],
+ "inverted_parts": 0,
+ "cavities": 0,
+ "volume_mm3": 415.726,
+ "overhang_area_pct": 0.25,
+ "thickness": {
+  "min_wall_mm": 0.8,
+  "faces_thin_pct": 0.06,
+  "area_thin_pct": 0.6,
+  "min_scale": 0.798,
+  "sampled": 48324,
+  "of": 48324,
+  "thin_at": [
+   {
+    "at_mm": [
+     1.44,
+     -5.02,
+     0.78
+    ],
+    "wall_mm": 0.6
+   },
+   {
+    "at_mm": [
+     15.92,
+     -5.46,
+     0.77
+    ],
+    "wall_mm": 0.6
+   },
+   {
+    "at_mm": [
+     -15.92,
+     1.98,
+     0.77
+    ],
+    "wall_mm": 0.6
+   },
+   {
+    "at_mm": [
+     -10.16,
+     -5.34,
+     0.77
+    ],
+    "wall_mm": 0.72
+   },
+   {
+    "at_mm": [
+     7.44,
+     3.34,
+     0.78
+    ],
+    "wall_mm": 0.72
+   },
+   {
+    "at_mm": [
+     -10.16,
+     -6.06,
+     1.53
+    ],
+    "wall_mm": 0.72
+   },
+   {
+    "at_mm": [
+     -12.28,
+     4.26,
+     0.78
+    ],
+    "wall_mm": 0.72
+   },
+   {
+    "at_mm": [
+     -12.28,
+     4.98,
+     1.54
+    ],
+    "wall_mm": 0.72
+   },
+   {
+    "at_mm": [
+     -12.12,
+     -1.9,
+     1.54
+    ],
+    "wall_mm": 0.72
+   },
+   {
+    "at_mm": [
+     8.16,
+     3.34,
+     1.55
+    ],
+    "wall_mm": 0.72
+   },
+   {
+    "at_mm": [
+     -11.4,
+     -1.9,
+     0.78
+    ],
+    "wall_mm": 0.72
+   }
+  ],
+  "min_dims_mm": [
+   25.5,
+   9.9,
+   2.1
+  ]
+ },
+ "verdict": "PASS",
+ "fails": [],
+ "warnings": [
+  "0.06 % of faces on a wall under 0.8 mm (0.6 % of the area)",
+  "0.25 % of the area overhangs more than 45\u00b0 \u2014 small areas bridge; --slicer says whether it needs supports"
+ ]
+}
