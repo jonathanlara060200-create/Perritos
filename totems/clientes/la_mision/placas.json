@@ -1,0 +1,15 @@
+{
+ "_nota": "Placas de impresión del tótem La Misión (máx. 4 colores c/u) y ranuras del CFS. Orden sugerido: 1 → 2 → 3 → 4",
+ "placas": {
+  "1": ["1_panel"],
+  "2": ["3_pinos", "3_rodaja", "3_hoja_roja", "3_hoja_verde"],
+  "3": ["4_base"],
+  "4": ["5_boton_whatsapp", "5_boton_facebook", "6_cubo_whatsapp", "6_cubo_facebook"]
+ },
+ "ranuras": {
+  "1": {"1": "verde", "2": "blanco", "3": "rojo", "4": "negro"},
+  "2": {"1": "verde", "2": "beige", "3": "rojo", "4": "negro"},
+  "3": {"1": "verde", "2": "blanco"},
+  "4": {"1": "verde", "2": "blanco", "3": "azul_cielo"}
+ }
+}

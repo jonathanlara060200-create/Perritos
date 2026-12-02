@@ -238,8 +238,8 @@ def hoja_encino(rj, x, y, largo, ang_deg):
 lh_img = np.asarray(Image.open(HERE / "logo" / "mision_hoja.png")) > 127
 ys_, xs_ = np.where(lh_img); lh_img = lh_img[ys_.min():ys_.max() + 1, xs_.min():xs_.max() + 1]
 lh_img = cv2.dilate(lh_img.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0       # un poco más gruesa (imprimible)
-hoja_r = imagen_en(rl, lh_img, 50, 163, 38)
-hoja_v = imagen_en(rl, lh_img[:, ::-1], 66, 143, 28) & ~rl.offset(hoja_r, 0.4)
+hoja_r = imagen_en(rl, lh_img, 42, 154, 36)                 # sobre el borde verde del disco (ahí se apoya y lleva perno)
+hoja_v = imagen_en(rl, lh_img[:, ::-1], 61, 134, 26) & ~rl.offset(hoja_r, 0.4)
 hoja_r = rl.offset(rl.offset(hoja_r, -0.45), 0.45) & hoja_r                            # sin puntas de menos de 0.9 mm
 hoja_v = rl.offset(rl.offset(hoja_v, -0.45), 0.45) & hoja_v
 

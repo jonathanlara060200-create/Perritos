@@ -10,3 +10,5 @@ blender/totem/stl/
 *.blend1
 blender/impresion/
 clientes/*/totem/*.blend*
+clientes/*/impresion/stl/
+clientes/*/impresion/stl_ensamble/

@@ -14,12 +14,13 @@ import zipfile
 import numpy as np
 import trimesh
 
-HERE = pathlib.Path(__file__).parent
+import sys
+HERE = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else pathlib.Path(__file__).parent
 IMP = HERE / "impresion"
 OUT = IMP / "3mf"; OUT.mkdir(exist_ok=True)
 PL = json.load(open(IMP / "placas.json"))
 FIL = dict(azul_cielo="#9FCBEA", rosa_bajito="#F6B7C9", morado="#9B7BC4", amarillo_pastel="#F7E39A",
-           negro="#222222", blanco="#FFFFFF", beige="#E9D8BC", gris="#9A9A9A")
+           negro="#222222", blanco="#FFFFFF", beige="#E9D8BC", gris="#9A9A9A", rojo="#C8302E", verde="#2E7D46")
 CAMA = 260.0          # SparkX i7: 260 × 260 mm
 UTIL = 240.0          # área útil con margen
 SEP = 6.0             # separación entre piezas

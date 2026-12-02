@@ -14,7 +14,8 @@ from collections import defaultdict
 import bpy
 import mathutils
 
-HERE = pathlib.Path(__file__).parent
+import sys
+HERE = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else pathlib.Path(__file__).parent   # carpeta del proyecto
 OUT = HERE / "impresion"
 (OUT / "stl").mkdir(parents=True, exist_ok=True)
 (OUT / "stl_ensamble").mkdir(parents=True, exist_ok=True)
@@ -75,7 +76,10 @@ for obs in piezas.values():
 bpy.ops.wm.stl_export(filepath=str(OUT / "stl_ensamble" / "totem_completo.stl"), export_selected_objects=True, apply_modifiers=True)
 
 # ranuras del CFS fijas para cambiar el mínimo de rollos. Orden de impresión sugerido: 1 → 2 → 4 → 5 → 3
-RANURAS = {
+if (HERE / "placas.json").exists():
+    _pj = json.load(open(HERE / "placas.json"))
+    PLACAS = {int(k): v for k, v in _pj["placas"].items()}
+RANURAS = {int(k): {int(a): b for a, b in v.items()} for k, v in _pj["ranuras"].items()} if (HERE / "placas.json").exists() else {
     1: {1: "azul_cielo", 2: "blanco", 3: "amarillo_pastel"},
     2: {1: "azul_cielo", 2: "blanco", 3: "amarillo_pastel", 4: "negro"},
     4: {1: "azul_cielo", 2: "blanco"},
@@ -83,7 +87,7 @@ RANURAS = {
     3: {1: "negro", 2: "blanco", 3: "morado", 4: "rosa_bajito"},
 }
 placas = {}
-for n in (1, 2, 4, 5, 3):
+for n in (sorted(PLACAS) if (HERE / "placas.json").exists() else (1, 2, 4, 5, 3)):
     ps = PLACAS[n]
     cols = sorted({c for p in ps for c in resumen[p]["colores"]})
     faltan = set(cols) - set(RANURAS[n].values())
