@@ -1,0 +1,25 @@
+# Cliente: Grupo Forestal La Misión (Mérida, Yucatán)
+negocio:
+  nombre: "Grupo Forestal La Misión"
+  logo_texto: "MISIÓN"
+  ciudad: "Mérida, Yucatán"
+  instagram: "https://www.instagram.com/mision_merida/"
+  facebook: "https://www.facebook.com/mision.merida.2025/"
+  whatsapp: "https://wa.me/523340300011"
+
+totem:
+  formato: "mezcla"            # panel redondo con logo + elementos laterales en capas + base NFC
+  alto_mm: 200
+  botones_nfc:                 # tags de 25 mm (inventario del taller)
+    - {icono: "whatsapp", url: "https://wa.me/523340300011"}
+    - {icono: "facebook", url: "https://www.facebook.com/mision.merida.2025/"}
+  colores:                     # solo filamentos del taller
+    logo: "verde"
+    hoja: "rojo"
+    panel: "blanco"
+    borde_panel: "verde"
+    pinos: "verde"
+    troncos: "negro"
+    rodaja: "beige"
+    base: "verde"
+    texto_base: "blanco"
