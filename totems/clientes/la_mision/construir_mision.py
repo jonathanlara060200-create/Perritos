@@ -239,7 +239,7 @@ lh_img = np.asarray(Image.open(HERE / "logo" / "mision_hoja.png")) > 127
 ys_, xs_ = np.where(lh_img); lh_img = lh_img[ys_.min():ys_.max() + 1, xs_.min():xs_.max() + 1]
 lh_img = cv2.dilate(lh_img.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0       # un poco más gruesa (imprimible)
 hoja_r = imagen_en(rl, lh_img, 42, 154, 36)                 # sobre el borde verde del disco (ahí se apoya y lleva perno)
-hoja_v = imagen_en(rl, lh_img[:, ::-1], 61, 134, 26) & ~rl.offset(hoja_r, 0.4)
+hoja_v = imagen_en(rl, lh_img[:, ::-1], 55, 129, 26) & ~rl.offset(hoja_r, 0.4)
 hoja_r = rl.offset(rl.offset(hoja_r, -0.45), 0.45) & hoja_r                            # sin puntas de menos de 0.9 mm
 hoja_v = rl.offset(rl.offset(hoja_v, -0.45), 0.45) & hoja_v
 
@@ -352,6 +352,10 @@ for i in range(len(ks)):
 json.dump(dict(choques_mm2=choques, pernos_panel=[dict(x=round(x, 1), y=round(y, 1), d=d) for x, y, d, _ in PERNOS]),
           open(OUT / "ensamble.json", "w"), indent=1, ensure_ascii=False)
 print("CHOQUES", choques, "| pernos", len(PERNOS))
+apoyos = {"pinos": "lengüetas", "rodaja": "lengüeta" + (" + perno" if h_rod.any() else ""),
+          "hoja_roja": "perno" if h_hr.any() else "NINGUNO", "hoja_verde": "perno" if h_hv.any() else "NINGUNO"}
+print("APOYOS", apoyos)
+assert "NINGUNO" not in apoyos.values(), f"pieza sin apoyo: {apoyos}"
 bpy.ops.wm.save_as_mainfile(filepath=str(OUT / "totem.blend"))
 json.dump(REGISTRO, open(OUT / "piezas.json", "w"), indent=1, ensure_ascii=False)
 print("objetos:", len(REGISTRO))

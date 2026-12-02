@@ -63,13 +63,13 @@
   "objeto": "hoja_roja",
   "pieza": "3_hoja_roja",
   "color": "rojo",
-  "caras": 33842
+  "caras": 30400
  },
  {
   "objeto": "hoja_verde",
   "pieza": "3_hoja_verde",
   "color": "verde",
-  "caras": 18426
+  "caras": 15948
  },
  {
   "objeto": "base",

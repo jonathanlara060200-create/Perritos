@@ -1,0 +1,224 @@
+{
+ "piezas": {
+  "1_panel": {
+   "caja_mm": [
+    148.0,
+    168.0,
+    7.6
+   ],
+   "colores": [
+    "blanco",
+    "rojo",
+    "verde"
+   ],
+   "objetos": [
+    "panel",
+    "panel_blanco",
+    "panel_hoja",
+    "panel_espalda_texto"
+   ]
+  },
+  "3_hoja_roja": {
+   "caja_mm": [
+    36.0,
+    13.8,
+    3.0
+   ],
+   "colores": [
+    "rojo"
+   ],
+   "objetos": [
+    "hoja_roja"
+   ]
+  },
+  "3_hoja_verde": {
+   "caja_mm": [
+    25.8,
+    10.0,
+    2.6
+   ],
+   "colores": [
+    "verde"
+   ],
+   "objetos": [
+    "hoja_verde"
+   ]
+  },
+  "3_pinos": {
+   "caja_mm": [
+    47.0,
+    83.6,
+    5.8
+   ],
+   "colores": [
+    "negro",
+    "verde"
+   ],
+   "objetos": [
+    "pinos_copa",
+    "pinos_tronco"
+   ]
+  },
+  "3_rodaja": {
+   "caja_mm": [
+    42.0,
+    52.1,
+    6.3
+   ],
+   "colores": [
+    "beige",
+    "negro"
+   ],
+   "objetos": [
+    "rodaja_lengueta",
+    "rodaja",
+    "rodaja_corteza",
+    "rodaja_anillos"
+   ]
+  },
+  "4_base": {
+   "caja_mm": [
+    167.9,
+    75.9,
+    20.0
+   ],
+   "colores": [
+    "blanco",
+    "verde"
+   ],
+   "objetos": [
+    "base",
+    "base_texto"
+   ]
+  },
+  "5_boton_facebook": {
+   "caja_mm": [
+    32.1,
+    32.1,
+    7.9
+   ],
+   "colores": [
+    "azul_cielo",
+    "blanco"
+   ],
+   "objetos": [
+    "boton_facebook",
+    "boton_facebook_icono"
+   ]
+  },
+  "5_boton_whatsapp": {
+   "caja_mm": [
+    32.1,
+    32.1,
+    7.9
+   ],
+   "colores": [
+    "blanco",
+    "verde"
+   ],
+   "objetos": [
+    "boton_whatsapp",
+    "boton_whatsapp_icono"
+   ]
+  },
+  "6_cubo_facebook": {
+   "caja_mm": [
+    17.9,
+    22.0,
+    8.0
+   ],
+   "colores": [
+    "azul_cielo",
+    "blanco"
+   ],
+   "objetos": [
+    "cubo_facebook",
+    "cubo_facebook_icono"
+   ]
+  },
+  "6_cubo_whatsapp": {
+   "caja_mm": [
+    17.9,
+    22.0,
+    8.0
+   ],
+   "colores": [
+    "blanco",
+    "verde"
+   ],
+   "objetos": [
+    "cubo_whatsapp",
+    "cubo_whatsapp_icono"
+   ]
+  }
+ },
+ "placas": {
+  "1": {
+   "piezas": [
+    "1_panel"
+   ],
+   "colores": [
+    "blanco",
+    "rojo",
+    "verde"
+   ],
+   "ranuras_cfs": {
+    "1": "verde",
+    "2": "blanco",
+    "3": "rojo",
+    "4": "negro"
+   }
+  },
+  "2": {
+   "piezas": [
+    "3_pinos",
+    "3_rodaja",
+    "3_hoja_roja",
+    "3_hoja_verde"
+   ],
+   "colores": [
+    "beige",
+    "negro",
+    "rojo",
+    "verde"
+   ],
+   "ranuras_cfs": {
+    "1": "verde",
+    "2": "beige",
+    "3": "rojo",
+    "4": "negro"
+   }
+  },
+  "3": {
+   "piezas": [
+    "4_base"
+   ],
+   "colores": [
+    "blanco",
+    "verde"
+   ],
+   "ranuras_cfs": {
+    "1": "verde",
+    "2": "blanco"
+   }
+  },
+  "4": {
+   "piezas": [
+    "5_boton_whatsapp",
+    "5_boton_facebook",
+    "6_cubo_whatsapp",
+    "6_cubo_facebook"
+   ],
+   "colores": [
+    "azul_cielo",
+    "blanco",
+    "verde"
+   ],
+   "ranuras_cfs": {
+    "1": "verde",
+    "2": "blanco",
+    "3": "azul_cielo"
+   }
+  }
+ }
+}
