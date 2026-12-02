@@ -23,6 +23,8 @@ filamentos_pla:   # solo estos existen en el taller
   blanco: "#FFFFFF"
   beige: "#E9D8BC"
   gris: "#9A9A9A"
+  rojo: "#C8302E"          # agregado dic-2026
+  verde: "#2E7D46"         # agregado dic-2026 (tono aproximado; ajustar al rollo real)
 
 reglas_diseno:
   pared_min_mm: 1.2
