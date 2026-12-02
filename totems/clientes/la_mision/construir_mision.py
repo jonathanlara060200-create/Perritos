@@ -239,7 +239,7 @@ lh_img = np.asarray(Image.open(HERE / "logo" / "mision_hoja.png")) > 127
 ys_, xs_ = np.where(lh_img); lh_img = lh_img[ys_.min():ys_.max() + 1, xs_.min():xs_.max() + 1]
 lh_img = cv2.dilate(lh_img.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0       # un poco más gruesa (imprimible)
 hoja_r = imagen_en(rl, lh_img, 42, 154, 36)                 # sobre el borde verde del disco (ahí se apoya y lleva perno)
-hoja_v = imagen_en(rl, lh_img[:, ::-1], 55, 129, 26) & ~rl.offset(hoja_r, 0.4)
+hoja_v = imagen_en(rl, lh_img[:, ::-1], 55, 128, 32) & ~rl.offset(hoja_r, 0.4)
 hoja_r = rl.offset(rl.offset(hoja_r, -0.45), 0.45) & hoja_r                            # sin puntas de menos de 0.9 mm
 hoja_v = rl.offset(rl.offset(hoja_v, -0.45), 0.45) & hoja_v
 
@@ -257,7 +257,7 @@ def montar(nombre, zona, n, sep, diam=3.0):
 h_pinos = montar("pinos", pinos_copa, 2, 25)
 h_rod = montar("rodaja", rodaja, 2, 15)
 h_hr = montar("hoja_r", hoja_r, 1, 99, 2.5)
-h_hv = montar("hoja_v", hoja_v, 1, 99, 2.5)
+h_hv = montar("hoja_v", hoja_v, 1, 99, 2.0)
 
 # ================================================================ construir: panel
 pan_body_p = pan_body.copy()
