@@ -14,6 +14,7 @@ FONT = str(D.parents[2] / "vendor" / "fonts" / "LibreBaskerville-Regular.ttf")
 K = 8
 a = np.asarray(Image.open(D / "logo_30anos_a.png").convert("RGB")).astype(np.float32)
 big = cv2.resize(a, None, fx=K, fy=K, interpolation=cv2.INTER_LANCZOS4)
+big = np.pad(big, ((400, 0), (0, 0), (0, 0)), constant_values=255)   # margen arriba para la hoja
 hsv = cv2.cvtColor(np.clip(big, 0, 255).astype(np.uint8), cv2.COLOR_RGB2HSV).astype(np.float32)
 H, S, V = hsv[..., 0] * 2, hsv[..., 1], hsv[..., 2]
 g = np.clip((S - 40) / 80, 0, 1) * ((H > 90) & (H < 190)) * np.clip((230 - V) / 60, 0, 1)
@@ -49,11 +50,23 @@ o_ids = [i for i in range(1, n) if i not in usados and st[i][4] > 30 * K and st[
 oys, oxs = np.where(np.isin(l, o_ids))
 zona_o = np.zeros_like(m, bool); zona_o[oys.min() - 6:oys.max() + 6, oxs.min() - 6:oxs.max() + 6] = True
 o_s = (cv2.GaussianBlur(g, (0, 0), K * 0.25) > 0.38) & zona_o
+# cerrar el anillo exterior (en la imagen chica se pierde abajo): disco lleno menos su interior
+disco = cv2.morphologyEx(o_s.astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (161, 161)))
+ff = disco.copy(); msk = np.zeros((disco.shape[0] + 2, disco.shape[1] + 2), np.uint8); cv2.floodFill(ff, msk, (0, 0), 1)
+disco = (disco | (1 - ff)) > 0
+dd = cv2.distanceTransform(o_s.astype(np.uint8), cv2.DIST_L2, 5)
+grosor = 2 * np.percentile(dd[o_s], 92)                     # grosor típico de un anillo
+interior = cv2.distanceTransform(disco.astype(np.uint8), cv2.DIST_L2, 5) > grosor
+o_s = o_s | (disco & ~interior)
+inv_o = (~o_s).astype(np.uint8); n2, l2, st2, _ = cv2.connectedComponentsWithStats(inv_o)
+for j in range(1, n2):
+    if st2[j][4] < 0.004 * disco.sum():
+        o_s[l2 == j] = True
 verde |= o_s.astype(np.uint8)
 # ®: pieza chica a la derecha de la N, cerca de la base
 s_ = int(nh * 0.17)                      # ® como en el logo: ~17 % del alto de las letras, junto a la base de la N
 xs_r, ys_r = nx + nw + int(nh * 0.03), base_y - s_ - int(nh * 0.12)
-verde[ys_r:ys_r + s_, xs_r:xs_r + s_] |= letra("®", (0, 0, s_, s_)).astype(np.uint8)
+# (sin ®: a este tamaño no se imprime bien; decisión del dueño)
 # hoja de encino redibujada (posición/ángulo/tamaño de la original)
 top_letras = min(st[i][1] for i in altas)
 rm = (r > 0.45) & (np.arange(HH)[:, None] < top_letras + 0.12 * nh) & (np.arange(WW)[None, :] > oxs.min()) & (np.arange(WW)[None, :] < nx + nw)
@@ -62,24 +75,36 @@ cy, cx = ys.mean(), xs.mean()
 cov = np.cov(np.stack([xs - cx, ys - cy])); ev, evec = np.linalg.eigh(cov)
 ang = math.degrees(math.atan2(evec[1, 1], evec[0, 1]))
 largo = 4 * math.sqrt(ev[1]); ancho = 4 * math.sqrt(ev[0])
+# hoja de encino con lóbulos en pico (forma copiada de la referencia), en la caja de la hoja del logo
+ys_h, xs_h = np.where(rm)
+bw, bh = xs_h.max() - xs_h.min() + 1, ys_h.max() - ys_h.min() + 1
+o_y, o_x = np.where(o_s)
+o_w, o_cx, o_top = o_x.max() - o_x.min(), (o_x.max() + o_x.min()) / 2, o_y.min()
+L = 0.56 * o_w                                  # lámina ≈ 56 % del ancho de la O (como en el logo)
+W = L * 0.52
+ang = math.radians(10)                          # sube un poco hacia la derecha
+x_base, y_base = o_cx - 0.20 * o_w, o_top - 0.20 * o_w      # arriba de la O, con un espacio, al centro-izquierda
+def Pt(u, v):                                   # u a lo largo (0 base → 1 punta), v hacia arriba
+    x = u * L; y = v * W / 2
+    return [x_base + x * math.cos(ang) - y * math.sin(ang), y_base - (x * math.sin(ang) + y * math.cos(ang))]
+# contorno de hoja de encino: base angosta, 4 lóbulos por lado (más grandes al centro), punta redondeada
+sup = [(0, 0), (0.04, 0.22), (0.12, 0.62), (0.20, 0.40), (0.30, 0.92), (0.40, 0.55), (0.51, 0.98), (0.61, 0.58),
+       (0.71, 0.82), (0.80, 0.45), (0.88, 0.55), (0.95, 0.28), (1.0, 0.05)]
+inf = [(0.95, -0.24), (0.88, -0.48), (0.80, -0.40), (0.71, -0.76), (0.61, -0.52), (0.51, -0.92), (0.40, -0.52),
+       (0.30, -0.86), (0.20, -0.38), (0.12, -0.56), (0.04, -0.20)]
+poly = np.array([Pt(u, v) for u, v in sup + inf], np.float32)
 hoja = np.zeros((HH, WW), np.uint8)
-ang = -18.0                                   # inclinada hacia arriba a la derecha, como en el logo
-L = largo * 1.05; Wd = L * 0.42
-ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+cv2.fillPoly(hoja, [np.round(poly * 8).astype(np.int32)], 1, shift=3)
+# tallo delgado hacia abajo a la izquierda (≥ 13 px ≈ 0.8 mm impreso)
+t0 = Pt(0.02, 0); t1 = Pt(-0.30, -0.22)
+cv2.line(hoja, (int(t0[0]), int(t0[1])), (int(t1[0]), int(t1[1])), 1, 14)
+hoja = cv2.morphologyEx(hoja, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
+hoja = cv2.GaussianBlur(hoja.astype(np.float32), (0, 0), 4.0) > 0.5      # puntas apenas redondeadas
+hoja = hoja & ~verde.astype(bool)
+ang = math.degrees(ang)
 def P(u, v):
-    return int(round(cx + u * ca - v * sa)), int(round(cy + u * sa + v * ca))
-# contorno de hoja de encino: 4 lóbulos redondeados por lado, alternados
-lado_sup, lado_inf = [], []
-for t in np.linspace(0, 1, 160):
-    env = math.sin(math.pi * min(1, t * 1.05)) ** 0.7
-    lob_s = 0.62 + 0.38 * abs(math.cos(math.pi * 4.2 * t))
-    lob_i = 0.62 + 0.38 * abs(math.cos(math.pi * 4.2 * t + 0.9))
-    u = (t - 0.5) * L
-    lado_sup.append(P(u, -Wd / 2 * env * lob_s)); lado_inf.append(P(u, Wd / 2 * env * lob_i))
-cv2.fillPoly(hoja, [np.array(lado_sup + lado_inf[::-1], np.int32)], 1)
-cv2.line(hoja, P(-L * 0.5, 0), P(-L * 0.68, Wd * 0.12), 1, max(3, int(Wd * 0.09)))   # rabito
-hoja = hoja.astype(bool) & ~verde.astype(bool)
-nervio = np.zeros_like(hoja, np.uint8); cv2.line(nervio, P(-L * 0.45, 0), P(L * 0.4, 0), 1, max(2, int(Wd * 0.05)))
+    return 0, 0
+nervio = np.zeros_like(hoja, np.uint8); pass  # sin nervio: la hoja calcada ya trae su forma
 # recorte final a la caja del logo
 ys2, xs2 = np.where(verde | hoja)
 y0, y1, x0, x1 = max(ys2.min() - 10, 0), ys2.max() + 10, max(xs2.min() - 10, 0), xs2.max() + 10
