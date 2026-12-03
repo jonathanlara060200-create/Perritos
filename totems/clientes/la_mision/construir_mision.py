@@ -42,7 +42,7 @@ DISCO_C, DISCO_R = (0.0, 104.0), 74.0              # panel redondo: centro y rad
 BORDE = 7.0                                        # anillo verde del borde
 TAB_W = 70.0                                       # lengüeta que entra en la ranura de la base
 INLAY = 0.4
-LOGO_W = 112.0                                     # ancho del logo MISIÓN
+LOGO_W = 118.0                                     # ancho del logo MISIÓN
 BASE_W, BASE_Y0, BASE_Y1 = 168.0, -62.0, 14.0
 FRONT_Z = 6.0
 BTN_D, BTN_HUECO = 32.0, 4.0
@@ -170,11 +170,12 @@ centro = (rp.X - cx) ** 2 + (rp.Y - cy) ** 2 <= (DISCO_R - BORDE) ** 2
 # logo
 lv = np.asarray(Image.open(HERE / "logo" / "mision_verde.png")) > 127
 lh = np.asarray(Image.open(HERE / "logo" / "mision_hoja.png")) > 127
-LOGO_C = (cx + 2.0, cy - 6.0)            # sin ubicación abajo, el logo baja un poco para centrarse
+LOGO_C = (cx + 2.0, cy - 3.0)            # sin textos: logo centrado (la hoja queda arriba)
 logo_v = imagen_en(rp, lv, *LOGO_C, LOGO_W) & centro
 logo_h = imagen_en(rp, lh, *LOGO_C, LOGO_W) & centro & ~logo_v
 logo_h = rp.offset(rp.offset(logo_h, -0.35), 0.35) & logo_h          # sin detalles de menos de ~0.7 mm
-txt_sup = rp.texto([("GRUPO  FORESTAL", 8.5, cx, cy + 34)], FONT_SERIF) & centro
+TEXTO_SUP = CFG["negocio"].get("texto_superior", "")          # vacío = sin texto arriba del logo
+txt_sup = (rp.texto([(TEXTO_SUP, 8.5, cx, cy + 34)], FONT_SERIF) & centro) if TEXTO_SUP else np.zeros_like(centro)
 UBICACION = CFG["negocio"].get("texto_ubicacion", "")          # vacío = sin ubicación en el panel
 txt_inf = (rp.texto([(UBICACION, 7.0, cx, cy - 33)], FONT_RED) & centro) if UBICACION else np.zeros_like(centro)
 anillos = anillos_onda(rp, cx, cy, DISCO_R - BORDE - 3, 9, 0.9, 0.04, 2) & centro
