@@ -1,7 +1,7 @@
 """Boceto: tótem Toeva & More (vaso tipo quencher y botella tipo free sip personalizados)."""
 import base64, pathlib
 OUT = pathlib.Path(__file__).parent
-logo = base64.b64encode((OUT / "logo" / "logo_original.png").read_bytes()).decode()
+logo = base64.b64encode((OUT / "logo" / "logo_simple.png").read_bytes()).decode()
 C = dict(rosa="#F6B7C9", morado="#9B7BC4", lila="#C9B3E6", azul="#9FCBEA", verde="#2E7D46", amarillo="#F7E39A",
          blanco="#fff", negro="#222", beige="#E9D8BC", gris="#9A9A9A")
 S = 'stroke="#555" stroke-width="0.6"'
@@ -49,28 +49,25 @@ def estrella(x, y, r, col):
 
 def frente():
     o = []
-    o.append(f'<rect x="-84" y="-20" width="168" height="20" rx="3" fill="{C["rosa"]}" {S}/>')
+    o.append(f'<rect x="-114" y="-20" width="228" height="20" rx="3" fill="{C["rosa"]}" {S}/>')
     o.append(f'<text x="0" y="-7" font-size="6.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="Fredoka" stroke="#555" stroke-width="0.2" paint-order="stroke">ACERCA TU CELULAR</text>')
-    for x, col in ((-46, C["morado"]), (0, C["blanco"]), (46, C["verde"])):
-        o.append(f'<rect x="{x-14}" y="-24" width="28" height="5" rx="2" fill="{col}" {S}/>')
     # panel arco
     o.append(f'<path d="M-52,-20 L-52,-140 Q-52,-192 0,-192 Q52,-192 52,-140 L52,-20 Z" fill="{C["blanco"]}" {S}/>')
     o.append(f'<path d="M-47,-25 L-47,-140 Q-47,-187 0,-187 Q47,-187 47,-140 L47,-25 Z" fill="none" stroke="{C["lila"]}" stroke-width="2" stroke-dasharray="3 2"/>')
-    o.append(f'<image href="data:image/png;base64,{logo}" x="-38" y="-182" width="76" height="76"/>')
-    o.append(f'<text x="0" y="-92" font-size="8" font-weight="700" fill="{C["morado"]}" text-anchor="middle" font-family="Fredoka">TERMOS Y PLUMONES</text>')
-    o.append(f'<text x="0" y="-82" font-size="8" font-weight="700" fill="{C["morado"]}" text-anchor="middle" font-family="Fredoka">PERSONALIZADOS</text>')
+    o.append(f'<image href="data:image/png;base64,{logo}" x="-24.4" y="-183" width="48.8" height="75"/>')
+    o.append(f'<text x="0" y="-88" font-size="6.6" font-weight="700" fill="{C["morado"]}" text-anchor="middle" font-family="Fredoka">TERMOS PERSONALIZADOS</text>')
     o.append(f'<text x="0" y="-64" font-size="13" fill="{C["rosa"]}" text-anchor="middle" font-family="Pacifico, cursive" stroke="#555" stroke-width="0.3" paint-order="stroke">¡con tu nombre!</text>')
     for x, ic in ((-30, "IG"), (0, "🛍"), (30, "WA")):
         o.append(f'<rect x="{x-9}" y="-50" width="18" height="18" rx="4" fill="{C["lila"]}" {S}/><text x="{x}" y="-37" font-size="8" fill="#fff" text-anchor="middle" font-family="Arial" font-weight="900">{ic}</text>')
     # lados: vaso con asa (izq), botella + plumones (der)
     from PIL import Image as _I
-    for f, xl, h in (("vaso_color.png", -122, 112), ("botella_color.png", 56, 104)):
+    for f, xl, h in (("vaso_color.png", -110, 112), ("botella_color.png", 60, 104)):
         im = _I.open(OUT / "siluetas" / f); w = h * im.width / im.height
         b64 = base64.b64encode((OUT / "siluetas" / f).read_bytes()).decode()
         o.append(f'<image href="data:image/png;base64,{b64}" x="{xl}" y="{-20 - h}" width="{w:.1f}" height="{h}"/>')
     for x, y, r, col in ((-62, -150, 6, C["amarillo"]), (60, -160, 5, C["rosa"]), (-100, -150, 3.5, C["lila"]), (74, -128, 4, C["amarillo"])):
         o.append(estrella(x, y, r, col))
-    o.append(f'<line x1="-125" y1="0" x2="-125" y2="-200" stroke="#c0392b" stroke-width="0.5"/><text x="-123" y="-100" font-size="5" fill="#c0392b">200 mm</text>')
+    o.append(f'<line x1="-124" y1="0" x2="-124" y2="-200" stroke="#c0392b" stroke-width="0.5"/><text x="-123" y="-196" font-size="5" fill="#c0392b">200 mm</text>')
     return "".join(o)
 
 svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-128 -205 246 212" width="700" height="603">{frente()}</svg>'
