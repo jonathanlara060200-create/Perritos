@@ -1,4 +1,7 @@
 negocio:
-  nombre: "Alquimia Cosméticos"   # por confirmar
+  nombre: "Alquimia"
+  lema: "El secreto de tu mejor versión"
+  giro: "Productos de belleza (sobre todo maquillaje)"
   instagram: "https://www.instagram.com/alquimia_cosmeticosz/"
-estado: "etapa 0: juntando info (logo, productos, botones)"
+logo: referencias/logo_original.jpg   # blanco sobre rosa fuerte (#EE5F95 aprox.), sin ese rosa en el taller
+estado: "etapa 0: falta color de fondo, botones NFC y figuritas"
