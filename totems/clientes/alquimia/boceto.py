@@ -4,7 +4,7 @@ from PIL import Image
 OUT = pathlib.Path(__file__).parent
 F = OUT.parents[1] / "vendor" / "fonts"
 C = dict(rosa="#F6B7C9", morado="#9B7BC4", azul="#9FCBEA", amarillo="#F7E39A", negro="#222222", blanco="#FFFFFF",
-         beige="#E9D8BC", gris="#9A9A9A", rojo="#C8302E", verde="#2E7D46")   # solo filamentos del taller
+         beige="#E9D8BC", gris="#9A9A9A", rojo="#C8302E", verde="#2E7D46", fucsia="#F15D95")   # filamentos del taller + fucsia de su logo (POR COMPRAR)
 S = 'stroke="#444" stroke-width="0.7" stroke-linejoin="round"'
 logo = OUT / "logo" / "logo_blanco.png"; lw, lh = Image.open(logo).size
 logo64 = base64.b64encode(logo.read_bytes()).decode()
@@ -20,13 +20,13 @@ def labial(x, y0):          # x = centro, y0 = piso
          f'<rect x="{x-10}" y="{y0-80}" width="20" height="23" fill="{C["amarillo"]}" {S}/>',
          f'<path d="M{x-8.5},{y0-80} L{x-8.5},{y0-98} Q{x-8.5},{y0-103} {x-3},{y0-106} L{x+8.5},{y0-115} L{x+8.5},{y0-80} Z" fill="{C["rojo"]}" {S}/>',
          f'<path d="M{x-5},{y0-97} Q{x-4},{y0-101} {x},{y0-103}" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>',
-         f'<rect x="{x-9}" y="{y0-44}" width="18" height="30" rx="2" fill="{C["rosa"]}" {S}/>',
-         f'<text x="{x}" y="{y0-25}" font-size="7" font-family="Fredoka" font-weight="700" fill="{C["morado"]}" text-anchor="middle">A</text>']
+         f'<rect x="{x-9}" y="{y0-44}" width="18" height="30" rx="2" fill="{C["fucsia"]}" {S}/>',
+         f'<text x="{x}" y="{y0-25}" font-size="7" font-family="Fredoka" font-weight="700" fill="#fff" text-anchor="middle">A</text>']
     return "".join(o)
 
 def rimel(x, y0):
     o = [f'<rect x="{x-9}" y="{y0-78}" width="18" height="78" rx="6" fill="{C["negro"]}" {S}/>',
-         f'<rect x="{x-9}" y="{y0-44}" width="18" height="10" fill="{C["rosa"]}" {S}/>',
+         f'<rect x="{x-9}" y="{y0-44}" width="18" height="10" fill="{C["fucsia"]}" {S}/>',
          f'<rect x="{x-6}" y="{y0-84}" width="12" height="7" rx="1" fill="{C["amarillo"]}" {S}/>']
     # varita recargada a un lado
     bx, by = x + 18, y0
@@ -41,16 +41,16 @@ def rimel(x, y0):
 def frente():
     o = []
     o.append(f'<rect x="-104" y="-20" width="208" height="20" rx="3" fill="{C["blanco"]}" {S}/>')
-    o.append(f'<text x="0" y="-7" font-size="6.5" font-weight="700" fill="{C["morado"]}" text-anchor="middle" font-family="Fredoka" letter-spacing="0.4">ACERCA TU CELULAR ✦</text>')
-    o.append(f'<path d="M-52,-20 L-52,-140 Q-52,-192 0,-192 Q52,-192 52,-140 L52,-20 Z" fill="{C["morado"]}" {S}/>')
+    o.append(f'<text x="0" y="-7" font-size="6.5" font-weight="700" fill="{C["fucsia"]}" text-anchor="middle" font-family="Fredoka" letter-spacing="0.4">ACERCA TU CELULAR ✦</text>')
+    o.append(f'<path d="M-52,-20 L-52,-140 Q-52,-192 0,-192 Q52,-192 52,-140 L52,-20 Z" fill="{C["fucsia"]}" {S}/>')
     o.append(f'<path d="M-47,-25 L-47,-140 Q-47,-187 0,-187 Q47,-187 47,-140 L47,-25 Z" fill="none" stroke="#fff" stroke-width="1.2"/>')
     w = 84; h = w * lh / lw
     o.append(f'<image href="data:image/png;base64,{logo64}" x="{-w/2}" y="-178" width="{w}" height="{h:.1f}"/>')
     for y, t in ((-114, "EL SECRETO DE"), (-105, "TU MEJOR VERSIÓN")):
         o.append(f'<text x="0" y="{y}" font-size="6.8" font-weight="700" fill="#fff" text-anchor="middle" font-family="Fredoka" letter-spacing="0.6">{t}</text>')
-    o.append(f'<text x="0" y="-84" font-size="12" fill="{C["rosa"]}" text-anchor="middle" font-family="Pacifico">maquillaje</text>')
+    o.append(f'<text x="0" y="-84" font-size="12" fill="{C["amarillo"]}" text-anchor="middle" font-family="Pacifico">maquillaje</text>')
     for x, ic in ((-27, "WA"), (0, "IG"), (27, "$")):
-        o.append(f'<circle cx="{x}" cy="-48" r="10.5" fill="#fff" {S}/><text x="{x}" y="-44.5" font-size="8.5" fill="{C["morado"]}" '
+        o.append(f'<circle cx="{x}" cy="-48" r="10.5" fill="#fff" {S}/><text x="{x}" y="-44.5" font-size="8.5" fill="{C["fucsia"]}" '
                  f'text-anchor="middle" font-family="Fredoka" font-weight="700">{ic}</text>')
     o.append(f'<text x="0" y="-31" font-size="4.6" fill="#fff" text-anchor="middle" font-family="Fredoka" font-weight="600">WhatsApp · Instagram · Pago</text>')
     o.append(labial(-76, -20)); o.append(rimel(64, -20))
@@ -67,6 +67,6 @@ html = ('<!doctype html><html><head><meta charset="utf-8"><style>'
         f'@font-face{{font-family:Pacifico;src:url("file://{F}/Pacifico-Regular.ttf")}}'
         'body{margin:0;background:#f4f1ec;font-family:Fredoka;color:#333;width:760px}h1{text-align:center;margin:14px 0 2px;font-size:24px}'
         'p{text-align:center;margin:0 0 8px;color:#666;font-size:13px}.c{background:#fff;border-radius:14px;padding:10px;margin:0 auto 14px;width:720px}</style></head><body>'
-        '<h1>Alquimia · tótem 20 cm · boceto</h1><p>Panel morado con su logo en blanco · labial y rímel a los lados · 3 botones NFC</p>'
+        '<h1>Alquimia · tótem 20 cm · boceto</h1><p>Panel en el rosa de su logo con el logo en blanco · labial y rímel a los lados · 3 botones NFC</p>'
         f'<div class="c">{svg}</div></body></html>')
 (OUT / "boceto.html").write_text(html, encoding="utf-8"); print("ok")

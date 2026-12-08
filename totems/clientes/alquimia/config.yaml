@@ -5,3 +5,6 @@ negocio:
   instagram: "https://www.instagram.com/alquimia_cosmeticosz/"
 logo: referencias/logo_original.jpg   # blanco sobre rosa fuerte (#EE5F95 aprox.), sin ese rosa en el taller
 estado: "etapa 0: falta color de fondo, botones NFC y figuritas"
+colores:
+  panel: fucsia     # #F15D95 aprox., el rosa de su logo -> hay que COMPRAR 1 kg (no está en el taller)
+  logo: blanco
