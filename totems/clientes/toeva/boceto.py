@@ -2,7 +2,7 @@
 import base64, pathlib
 OUT = pathlib.Path(__file__).parent
 logo = base64.b64encode((OUT / "logo" / "logo_simple.png").read_bytes()).decode()
-C = dict(rosa="#F6B7C9", morado="#9B7BC4", lila="#C9B3E6", azul="#9FCBEA", verde="#2E7D46", amarillo="#F7E39A",
+C = dict(rosa="#F6B7C9", morado="#9B7BC4", lila="#9B7BC4", azul="#9FCBEA", verde="#2E7D46", amarillo="#F7E39A",
          blanco="#fff", negro="#222", beige="#E9D8BC", gris="#9A9A9A")
 S = 'stroke="#555" stroke-width="0.6"'
 
@@ -42,6 +42,9 @@ def plumon(x, y, ang, col):
     return (f'<g transform="rotate({ang} {x} {y})"><rect x="{x-4}" y="{y-60}" width="8" height="52" rx="3" fill="{C["blanco"]}" {S}/>'
             f'<rect x="{x-4}" y="{y-60}" width="8" height="14" rx="3" fill="{col}" {S}/><polygon points="{x-3},{y-8} {x+3},{y-8} {x},{y}" fill="{col}" {S}/></g>')
 
+def corazon(x, y, s, c):
+    return f'<path transform="translate({x} {y}) scale({s})" fill="{c}" d="M0 3 C-6 -2 -4 -8 0 -5 C4 -8 6 -2 0 3Z"/>'
+
 def estrella(x, y, r, col):
     import math
     p = " ".join(f"{x + (r if i % 2 == 0 else r*0.45)*math.cos(math.pi/2 + i*math.pi/4):.1f},{y - (r if i % 2 == 0 else r*0.45)*math.sin(math.pi/2 + i*math.pi/4):.1f}" for i in range(8))
@@ -54,7 +57,17 @@ def frente():
     # panel arco
     o.append(f'<path d="M-52,-20 L-52,-140 Q-52,-192 0,-192 Q52,-192 52,-140 L52,-20 Z" fill="{C["blanco"]}" {S}/>')
     o.append(f'<path d="M-47,-25 L-47,-140 Q-47,-187 0,-187 Q47,-187 47,-140 L47,-25 Z" fill="none" stroke="{C["lila"]}" stroke-width="2" stroke-dasharray="3 2"/>')
-    o.append(f'<image href="data:image/png;base64,{logo}" x="-24.4" y="-183" width="48.8" height="75"/>')
+    # corona de owalitas donde iba la cabeza + brillos
+    import math
+    from PIL import Image as _I
+    for k, ang in enumerate((162, 126, 90, 54, 18)):
+        cx, cy = 37 * math.cos(math.radians(ang)), -142 - 33 * math.sin(math.radians(ang))
+        f = OUT / "siluetas" / f"mini_{k}.png"; im = _I.open(f); h = 23; w = h * im.width / im.height
+        b = base64.b64encode(f.read_bytes()).decode()
+        o.append(f'<image href="data:image/png;base64,{b}" x="{cx - w/2:.1f}" y="{cy - h/2:.1f}" width="{w:.1f}" height="{h}" transform="rotate({(90 - ang) * 0.35:.1f} {cx:.1f} {cy:.1f})"/>')
+    o.append(f'<text x="0" y="-117" font-size="23" font-weight="700" fill="{C["negro"]}" text-anchor="middle" font-family="Fredoka" letter-spacing="0.8">TOEVA</text>')
+    o.append(corazon(-15.6, -122.6, 0.58, C["rosa"]))
+    o.append(f'<text x="0" y="-105" font-size="10" font-weight="700" fill="{C["morado"]}" text-anchor="middle" font-family="Fredoka" letter-spacing="0.6">AND MORE</text>')
     o.append(f'<text x="0" y="-88" font-size="6.6" font-weight="700" fill="{C["morado"]}" text-anchor="middle" font-family="Fredoka">TERMOS PERSONALIZADOS</text>')
     o.append(f'<text x="0" y="-64" font-size="13" fill="{C["rosa"]}" text-anchor="middle" font-family="Pacifico, cursive" stroke="#555" stroke-width="0.3" paint-order="stroke">¡con tu nombre!</text>')
     for x, ic in ((-30, "IG"), (0, "🛍"), (30, "WA")):
@@ -65,7 +78,7 @@ def frente():
         im = _I.open(OUT / "siluetas" / f); w = h * im.width / im.height
         b64 = base64.b64encode((OUT / "siluetas" / f).read_bytes()).decode()
         o.append(f'<image href="data:image/png;base64,{b64}" x="{xl}" y="{-20 - h}" width="{w:.1f}" height="{h}"/>')
-    for x, y, r, col in ((-62, -150, 6, C["amarillo"]), (60, -160, 5, C["rosa"]), (-100, -150, 3.5, C["lila"]), (74, -128, 4, C["amarillo"])):
+    for x, y, r, col in ((-58, -168, 6, C["amarillo"]), (-49, -184, 3.5, C["rosa"]), (57, -176, 5.5, C["azul"]), (47, -192, 3.5, C["amarillo"]), (-64, -120, 4, C["morado"]), (66, -138, 4.5, C["rosa"]), (0, -96, 2.6, C["amarillo"])):
         o.append(estrella(x, y, r, col))
     o.append(f'<line x1="-124" y1="0" x2="-124" y2="-200" stroke="#c0392b" stroke-width="0.5"/><text x="-123" y="-196" font-size="5" fill="#c0392b">200 mm</text>')
     return "".join(o)
