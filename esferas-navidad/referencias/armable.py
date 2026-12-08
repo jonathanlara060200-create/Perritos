@@ -193,8 +193,30 @@ def armar(diseno, nombre):
         # el botón se traslapa 0.3 mm dentro del nombre: el slicer lo fusiona en una pieza
         partes[0]["malla"] = trimesh.util.concatenate([partes[0]["malla"], cil])
     sueltas = len(getattr(forma, "geoms", [forma])) - 1
-    return dict(esfera=esfera, nombre=partes, z_nombre=z_nombre, stock=stock, plana=pr["plana"],
+    return dict(esfera=esfera, nombre=partes, z_nombre=z_nombre, stock=stock, plana=pr["plana"], cen=cen,
                 info=dict(tam=tam, perno=perno_d, hueco=hueco_d, largo=largo, n=len(pts), sueltas=sueltas))
+
+
+GRABADO = 0.4      # profundidad del nombre grabado atrás (esferas hechas para un nombre)
+
+
+def grabar_atras(partes, nombre, cen, top):
+    """Graba el nombre chiquito en la cara de atrás (arriba al imprimir) para no revolver esferas."""
+    t = P.texto2d(nombre)
+    x0, y0, x1, y1 = t.bounds
+    s = min(28 / (x1 - x0), 5 / (y1 - y0))
+    t = affinity.scale(t, s, s, origin=(0, 0))
+    x0, y0, x1, y1 = t.bounds
+    # al girar 180° en Y, x pasa a -x: el centro del nombre queda en (-cx, cy)
+    t = affinity.translate(t, -cen[0] - (x0 + x1) / 2, cen[1] - (y0 + y1) / 2)
+    corte = P.prisma(t.buffer(0.15), top - GRABADO, top + 1)
+    out = []
+    for p in partes:
+        m = p["malla"]
+        if m.bounds[1][2] >= top - 1e-3:
+            m = restar(m, [corte])
+        out.append(dict(p, malla=m))
+    return out
 
 
 def girar_boca_abajo(partes, altura):
@@ -210,15 +232,24 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--nombres", default="Toeva,Daniela,Jonathan,Alma")
     ap.add_argument("--diseno", choices=list(P.DISENOS))
+    ap.add_argument("--disenos", help='diseños que se van alternando, ej. "gorrito,copo_grande"')
+    ap.add_argument("--salida", help="carpeta de salida (por defecto salida_armable)")
     a = ap.parse_args()
+    global SALIDA
+    if a.salida:
+        SALIDA = os.path.join(AQUI, a.salida)
+    orden = [d.strip() for d in a.disenos.split(",")] if a.disenos else ORDEN_PRUEBA
+    for d in orden:
+        if d not in P.DISENOS:
+            sys.exit(f"Diseño desconocido: {d}. Opciones: {', '.join(P.DISENOS)}")
     nombres = [n.strip() for n in a.nombres.split(",") if n.strip()]
     disenos = [a.diseno] * len(nombres) if a.diseno else \
-        [ORDEN_PRUEBA[i % len(ORDEN_PRUEBA)] for i in range(len(nombres))]
+        [orden[i % len(orden)] for i in range(len(nombres))]
     os.makedirs(os.path.join(SALIDA, "previews"), exist_ok=True)
     M.SALIDA = SALIDA
 
     esferas, nombres_items, maqueta, stock_hecho = {}, {}, [], set()
-    for n, d in zip(nombres, disenos):
+    for k, (n, d) in enumerate(zip(nombres, disenos), 1):
         r = armar(d, n)
         i = r["info"]
         aviso = "" if i["n"] == 2 and i["sueltas"] == 0 else "  ¡OJO! revisar"
@@ -227,16 +258,18 @@ def main():
         # esfera: las planas boca abajo
         esf = r["esfera"]
         top = max(s["malla"].bounds[1][2] for s in esf)
-        esf_imp = M.centrar(girar_boca_abajo(esf, top) if r["plana"] else esf)
+        esf_imp = girar_boca_abajo(esf, top) if r["plana"] else esf
+        if not r["stock"] and r["plana"]:
+            esf_imp = grabar_atras(esf_imp, n, r["cen"], top)
+        esf_imp = M.centrar(esf_imp)
         colores = tuple(sorted({s["color"] for s in esf}))
-        if not r["stock"] or d not in stock_hecho:
-            etiqueta = f"esfera_{d}" + ("" if r["stock"] else f"_{P.slug(n)}")
-            esferas.setdefault(colores, []).append((etiqueta, esf_imp))
-            stock_hecho.add(d)
+        # una esfera por nombre (la de stock es el mismo archivo, pero se imprime una por pedido)
+        etiqueta = f"{k:02d}_esfera_{d}" + ("" if r["stock"] else f"_{P.slug(n)}")
+        esferas.setdefault(colores, []).append((etiqueta, esf_imp))
         # nombre: boca abajo, botones arriba
         nom_imp = M.centrar(girar_boca_abajo(r["nombre"], ESP_NOMBRE))
         esquema = "bicolor" if len(r["nombre"]) > 1 else ("rojo" if r["nombre"][0]["color"] == P.ROJO else "blanco")
-        nombres_items.setdefault(esquema, []).append((f"nombre_{d}_{P.slug(n)}", nom_imp))
+        nombres_items.setdefault(esquema, []).append((f"{k:02d}_nombre_{d}_{P.slug(n)}", nom_imp))
         maqueta.append((esf, r["nombre"], r["z_nombre"]))
 
     for colores, items in esferas.items():

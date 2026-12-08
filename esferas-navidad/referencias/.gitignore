@@ -4,3 +4,4 @@ __pycache__/
 salida_modular/
 *.zip
 salida_armable/
+salida_*/
