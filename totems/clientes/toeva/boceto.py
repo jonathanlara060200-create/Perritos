@@ -63,8 +63,11 @@ def frente():
     for x, ic in ((-30, "IG"), (0, "🛍"), (30, "WA")):
         o.append(f'<rect x="{x-9}" y="-50" width="18" height="18" rx="4" fill="{C["lila"]}" {S}/><text x="{x}" y="-37" font-size="8" fill="#fff" text-anchor="middle" font-family="Arial" font-weight="900">{ic}</text>')
     # lados: vaso con asa (izq), botella + plumones (der)
-    o.append(vaso_asa(-75, -20, C["rosa"], "Sofi"))
-    o.append(botella(72, -20, C["azul"], "Vale", C["rosa"], C["amarillo"], C["morado"]))
+    from PIL import Image as _I
+    for f, xl, h in (("vaso_color.png", -122, 112), ("botella_color.png", 56, 104)):
+        im = _I.open(OUT / "siluetas" / f); w = h * im.width / im.height
+        b64 = base64.b64encode((OUT / "siluetas" / f).read_bytes()).decode()
+        o.append(f'<image href="data:image/png;base64,{b64}" x="{xl}" y="{-20 - h}" width="{w:.1f}" height="{h}"/>')
     for x, y, r, col in ((-62, -150, 6, C["amarillo"]), (60, -160, 5, C["rosa"]), (-100, -150, 3.5, C["lila"]), (74, -128, 4, C["amarillo"])):
         o.append(estrella(x, y, r, col))
     o.append(f'<line x1="-125" y1="0" x2="-125" y2="-200" stroke="#c0392b" stroke-width="0.5"/><text x="-123" y="-100" font-size="5" fill="#c0392b">200 mm</text>')
