@@ -8,3 +8,6 @@ estado: "etapa 0: falta color de fondo, botones NFC y figuritas"
 colores:
   panel: fucsia     # #F15D95 aprox., el rosa de su logo -> hay que COMPRAR 1 kg (no está en el taller)
   logo: blanco
+impresion:
+  cuerpo: blanco    # todo el grueso de las piezas en blanco
+  fucsia_solo_capas_de_arriba_mm: 0.8   # el rosa solo en las últimas capas de la cara (~15-20 g en lugar de ~120 g)
