@@ -1,0 +1,11 @@
+# Marca propia: Toeva & More (termos y plumones personalizados)
+negocio:
+  nombre: "Toeva & More"
+  instagram: "https://www.instagram.com/toeva_and_more/"
+  tienda: "https://toevaandmore.mitiendanube.com/"
+  whatsapp: ""                 # PENDIENTE: número
+totem:
+  formato: "producto al frente"   # logo chico arriba; vaso con asa y botella deportiva personalizados + plumones
+  alto_mm: 200
+  botones_nfc: ["instagram", "tienda", "whatsapp"]   # tags de 25 mm
+  nota: "Termos con forma genérica (sin marcas ni logos de terceros)."
