@@ -1,0 +1,11 @@
+LA MISIÓN · archivos para imprimir (versión ligera, 9-dic-2026)
+
+Estos reemplazan a los del 3 de diciembre (esos pesaban hasta 168 MB y la app del celular no los abría).
+- Mallas cerradas: no deben pedir "reparar".
+- La forma se movió como máximo 0.05 mm (menos que media línea de impresión).
+- Mismos colores y ranuras del CFS que antes.
+
+placa_1.3mf                    panel
+placa_2.3mf                    pinos, rodaja y hojas
+placa_3.3mf                    base
+placa_4_botones_con_nfc.3mf    botones y cubos. PAUSA a 2.2 mm: mete el NFC de 25 mm en cada botón y dale continuar.
