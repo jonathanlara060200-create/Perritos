@@ -58,7 +58,7 @@ BTN_ALTO = BTN_HUECO + 3.5
 TAG_D, TAG_PROF = 25.0 + 0.6, 1.0
 BTN_X, BTN_Y = (-52.0, 0.0, 52.0), -30.0
 CUBO_W, CUBO_H, CUBO_T, CUBO_Y = 18.0, 22.0, 8.0, -9.0
-QR_X, QR_Y, QR_LADO, QR_PROF = (-28.0, 28.0), 66.0, 38.4, 1.6   # huecos para placas QR de 38 × 38 mm (IG izq., WA der.)
+QR_X, QR_Y, QR_LADO, QR_PROF = (-28.0, 28.0), 66.0, 38.4, 1.6   # huecos para placas QR de 38 × 38 mm (WhatsApp izq., Instagram der., igual que los botones)
 R_CANTO = 0.6                                      # orilla de las caras que van sobre la cama (casi recta)
 
 
