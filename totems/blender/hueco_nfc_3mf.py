@@ -18,6 +18,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("entrada"); ap.add_argument("salida")
 ap.add_argument("--diam", type=float, default=25.6); ap.add_argument("--prof", type=float, default=1.4)
 ap.add_argument("--no-voltear", action="store_true")
+ap.add_argument("--piso", type=float, default=None, help="deja el tag a esta distancia (mm) de la cara del ícono: hueco hondo desde atrás")
 a = ap.parse_args()
 
 zin = zipfile.ZipFile(a.entrada)
@@ -68,12 +69,14 @@ for gid, gname, partes in grupos:
     cx, cy = (w[:, 0].min() + w[:, 0].max()) / 2, (w[:, 1].min() + w[:, 1].max()) / 2
     zi = np.mean([(vv + oo)[:, 2].mean() for j, (_, _, oo, vv, _) in enumerate(datos) if j != i_c])
     icono_arriba = zi > (z0 + z1) / 2
+    if a.piso is not None:                                         # hueco hondo: el tag queda pegadito a la cara del ícono
+        a.prof = (z1 - z0) - a.piso
     zc = z0 if icono_arriba else z1 - a.prof                       # el hueco va en la cara contraria al ícono
     cil = mf.Manifold.cylinder(a.prof + 1.0, a.diam / 2, a.diam / 2, circular_segments=160)
     cil = cil.translate([cx - off[0], cy - off[1], (zc - (1.0 if icono_arriba else 0.0)) - off[2]])
     res = (a_manifold(v, t) - cil).to_mesh()
     vn = np.asarray(res.vert_properties)[:, :3].astype(float); tn = np.asarray(res.tri_verts).astype(np.int64)
-    if mf.Manifold(res).volume() <= 0.5 * vols[i_c]:
+    if mf.Manifold(res).volume() <= 0.2 * vols[i_c]:
         sys.exit(f"el resultado del botón {gname or gid} salió mal; no escribo nada")
     nuevo = {(arch, oid): (vn, tn)}
     voltear = icono_arriba and not a.no_voltear
@@ -84,6 +87,24 @@ for gid, gname, partes in grupos:
             ww = np.column_stack([ww[:, 0], 2 * cy - ww[:, 1], (z0 + z1) - ww[:, 2]])
             vv2 = ww - oo
         cambios[(ar, od)] = (vv2, tt2)
+    if voltear:                                                     # la cara venía abombada: la aplano para que asiente en la cama
+        claves = [(ar, od, oo) for ar, od, oo, *_ in datos]
+        ww = np.vstack([cambios[(ar, od)][0] + oo for ar, od, oo in claves])
+        rr = np.hypot(ww[:, 0] - cx, ww[:, 1] - cy); r_max = rr.max() - 1.0
+        bins = np.arange(0, r_max + 0.5, 0.5); prof = []
+        for b in bins:
+            m = (rr >= b) & (rr < b + 0.5) & (ww[:, 2] < 1.5)
+            prof.append(ww[m, 2].min() if m.any() else np.nan)
+        prof = np.array(prof); ok = ~np.isnan(prof)
+        def f(r):
+            return np.interp(np.minimum(r, r_max), bins[ok] + 0.25, prof[ok]) - ww[:, 2].min()
+        for ar, od, oo in claves:
+            vv2, tt2 = cambios[(ar, od)]
+            w2 = vv2 + oo; fr = f(np.hypot(w2[:, 0] - cx, w2[:, 1] - cy)); z = w2[:, 2] - ww[:, 2].min()
+            g = np.where(z <= np.minimum(fr + 0.62, 0.76), 1.0, np.clip((0.8 - z) / np.maximum(0.8 - np.minimum(fr + 0.62, 0.76), 1e-3), 0, 1))
+            w2[:, 2] -= fr * g
+            cambios[(ar, od)] = (w2 - oo, tt2)
+        print(f"   cara aplanada (estaba abombada {np.nanmax(prof) - np.nanmin(prof):.2f} mm)")
     print(f"botón {gname or gid}: hueco Ø{a.diam} × {a.prof} mm en la cara {'de abajo' if icono_arriba else 'de arriba'}"
           f"{' · volteado boca abajo' if voltear else ''} · volumen {vols[i_c]:.0f} → {mf.Manifold(res).volume():.0f} mm³")
 

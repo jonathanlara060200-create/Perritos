@@ -465,7 +465,7 @@ for (icono, col, col_ic), x in zip(BOTONES, BTN_X):
     rbt = R.Rejilla(x - 17, x + 17, BTN_Y - 17, BTN_Y + 17, res=0.08)
     disco = ((rbt.X - x) ** 2 + (rbt.Y - BTN_Y) ** 2) <= (BTN_D / 2) ** 2
     z0 = R.ALTO_BASE - BTN_HUECO
-    ztop = z0 + R.almohada(rbt.dist(disco), BTN_ALTO, 1.4, 0.4)
+    ztop = z0 + R.almohada(rbt.dist(disco), BTN_ALTO, 0.6)          # cara plana: el botón se imprime boca abajo
     import cairosvg  # noqa: E402
     import io  # noqa: E402
     lado_px = int(round(18.0 / rbt.res))
@@ -476,7 +476,7 @@ for (icono, col, col_ic), x in zip(BOTONES, BTN_X):
     icm[r0:r0 + lado_px, c0:c0 + lado_px] = ic[: icm.shape[0] - r0, : icm.shape[1] - c0]
     icm &= rbt.offset(disco, -2.0)
     cuerpo(f"boton_{icono}", f"5_boton_{icono}", col, rbt, disco, np.where(icm, ztop - INLAY, ztop),
-           np.where((rbt.X - x) ** 2 + (rbt.Y - BTN_Y) ** 2 <= (25.6 / 2) ** 2, z0 + 1.4, z0), parado=False)  # hueco Ø25.6 × 1.4 para el tag NFC (abajo)
+           np.where((rbt.X - x) ** 2 + (rbt.Y - BTN_Y) ** 2 <= (25.6 / 2) ** 2, ztop - 0.8, z0), parado=False)  # hueco Ø25.6 desde atrás: el tag queda a 0.8 mm de la cara (se imprime boca abajo)
     cuerpo(f"boton_{icono}_icono", f"5_boton_{icono}", col_ic, rbt, icm, ztop, ztop - INLAY, parado=False)
 
 # ---------------------------------------------------------------- revisión de ensamble
