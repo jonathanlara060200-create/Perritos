@@ -1,0 +1,15 @@
+{
+ "_nota": "Placas de impresión del tótem Alquimia (máx. 4 colores c/u) y ranuras del CFS. fucsia = rosa de la marca (comprar). Orden sugerido: 1 → 2 → 3 → 4",
+ "placas": {
+  "1": ["1_panel"],
+  "2": ["2_sol", "3_estrella_1", "3_estrella_2", "3_estrella_3", "3_rama_izq", "3_rama_der"],
+  "3": ["4_base"],
+  "4": ["5_boton_whatsapp", "5_boton_instagram", "5_boton_resenas", "6_cubo_whatsapp", "6_cubo_instagram", "6_cubo_resenas"]
+ },
+ "ranuras": {
+  "1": {"1": "fucsia", "2": "rosa_bajito", "3": "blanco"},
+  "2": {"1": "blanco", "2": "amarillo_pastel"},
+  "3": {"1": "fucsia", "2": "blanco"},
+  "4": {"1": "fucsia", "2": "blanco"}
+ }
+}

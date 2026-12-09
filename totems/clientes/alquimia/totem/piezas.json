@@ -39,19 +39,19 @@
   "objeto": "estrella_1",
   "pieza": "3_estrella_1",
   "color": "amarillo_pastel",
-  "caras": 24112
+  "caras": 25434
  },
  {
   "objeto": "estrella_2",
   "pieza": "3_estrella_2",
   "color": "amarillo_pastel",
-  "caras": 19332
+  "caras": 20678
  },
  {
   "objeto": "estrella_3",
   "pieza": "3_estrella_3",
   "color": "amarillo_pastel",
-  "caras": 14938
+  "caras": 14544
  },
  {
   "objeto": "rama_izq",
@@ -75,7 +75,7 @@
   "objeto": "base_texto",
   "pieza": "4_base",
   "color": "blanco",
-  "caras": 23752
+  "caras": 23402
  },
  {
   "objeto": "boton_whatsapp",

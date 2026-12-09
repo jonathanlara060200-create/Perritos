@@ -47,9 +47,9 @@ BORDE = 8.0                                        # marco fucsia
 HUNDIDO = 1.0                                      # el interior queda 1 mm abajo del marco
 TAB_W = 90.0
 WORD_W, WORD_C = 96.0, (0.0, 86.0)                 # "Alquimia"
-SOL_W, SOL_C = 40.0, (0.0, 147.0)                  # sol (pieza aparte, rompe el arco)
+SOL_W, SOL_C = 44.0, (0.0, 152.0)                  # sol (pieza aparte, rompe el arco)
 RAMA_W, RAMA_C = 16.5, (27.0, 120.0)               # ramitas del logo dentro del panel (±x)
-ESTRELLAS = [(150, 9.0), (35, 8.0), (63, 7.0)]     # (ángulo sobre el arco, radio) estrellas amarillas
+ESTRELLAS = [(150, 10.0), (32, 9.0), (60, 7.5)]     # (ángulo sobre el arco, radio) estrellas amarillas
 RAMA3D_ALTO, RAMA3D_X = 60.0, 74.0                 # ramitas 3D paradas en la base (±x)
 BASE_W, BASE_Y0, BASE_Y1 = 200.0, -62.0, 14.0
 FRONT_Z = 6.0
@@ -159,7 +159,9 @@ def texto_espaciado(rj, t, alto, xc, yc, espacio, fuente):
 
 
 def estrella4(rj, x, y, r, cintura=0.36, rot=0.0):
-    """Estrella de 4 puntas con lados curvos (como las del logo)."""
+    """Estrella de 4 puntas = la estrellita del logo (tal cual), del tamaño pedido; centro un poco engrosado."""
+    m = imagen_en(rj, recorte("estrella_ia"), x, y, 2 * r)
+    return m | ((rj.X - x) ** 2 + (rj.Y - y) ** 2 <= (0.26 * r) ** 2)
     pts = []
     for i in range(64):
         t = 2 * math.pi * i / 64
@@ -273,7 +275,7 @@ def montar(zona, n, sep, diam=3.0):
     return circulos(rl, p, diam + AJUSTE)
 
 
-h_sol = montar(sol, 2, 8)
+h_sol = montar(sol, 2, 5.5)
 h_est = [montar(e, 1, 99, 1.6) for e in est_list]
 h_r3 = [montar(rama3_i, 1, 99, 2.0), montar(rama3_d, 1, 99, 2.0)]
 
