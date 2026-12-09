@@ -1,0 +1,302 @@
+[
+ {
+  "objeto": "panel",
+  "pieza": "1_panel",
+  "color": "beige",
+  "caras": 160000
+ },
+ {
+  "objeto": "panel_marco",
+  "pieza": "1_panel",
+  "color": "rosa_bajito",
+  "caras": 160000
+ },
+ {
+  "objeto": "panel_toeva",
+  "pieza": "1_panel",
+  "color": "negro",
+  "caras": 160000
+ },
+ {
+  "objeto": "panel_corazon",
+  "pieza": "1_panel",
+  "color": "rosa_bajito",
+  "caras": 3098
+ },
+ {
+  "objeto": "panel_textos",
+  "pieza": "1_panel",
+  "color": "morado",
+  "caras": 71576
+ },
+ {
+  "objeto": "panel_espalda_texto",
+  "pieza": "1_panel",
+  "color": "rosa_bajito",
+  "caras": 160000
+ },
+ {
+  "objeto": "owalita_1_amarillo_pastel",
+  "pieza": "2_owalita_1",
+  "color": "amarillo_pastel",
+  "caras": 1992
+ },
+ {
+  "objeto": "owalita_1_azul_cielo",
+  "pieza": "2_owalita_1",
+  "color": "azul_cielo",
+  "caras": 3962
+ },
+ {
+  "objeto": "owalita_1_rosa_bajito",
+  "pieza": "2_owalita_1",
+  "color": "rosa_bajito",
+  "caras": 3356
+ },
+ {
+  "objeto": "owalita_1",
+  "pieza": "2_owalita_1",
+  "color": "morado",
+  "caras": 54214
+ },
+ {
+  "objeto": "owalita_2_azul_cielo",
+  "pieza": "2_owalita_2",
+  "color": "azul_cielo",
+  "caras": 1982
+ },
+ {
+  "objeto": "owalita_2_morado",
+  "pieza": "2_owalita_2",
+  "color": "morado",
+  "caras": 3376
+ },
+ {
+  "objeto": "owalita_2_rosa_bajito",
+  "pieza": "2_owalita_2",
+  "color": "rosa_bajito",
+  "caras": 3996
+ },
+ {
+  "objeto": "owalita_2",
+  "pieza": "2_owalita_2",
+  "color": "amarillo_pastel",
+  "caras": 54230
+ },
+ {
+  "objeto": "owalita_3_amarillo_pastel",
+  "pieza": "2_owalita_3",
+  "color": "amarillo_pastel",
+  "caras": 3346
+ },
+ {
+  "objeto": "owalita_3_morado",
+  "pieza": "2_owalita_3",
+  "color": "morado",
+  "caras": 6586
+ },
+ {
+  "objeto": "owalita_3",
+  "pieza": "2_owalita_3",
+  "color": "rosa_bajito",
+  "caras": 53854
+ },
+ {
+  "objeto": "owalita_4_amarillo_pastel",
+  "pieza": "2_owalita_4",
+  "color": "amarillo_pastel",
+  "caras": 3962
+ },
+ {
+  "objeto": "owalita_4_morado",
+  "pieza": "2_owalita_4",
+  "color": "morado",
+  "caras": 3356
+ },
+ {
+  "objeto": "owalita_4_rosa_bajito",
+  "pieza": "2_owalita_4",
+  "color": "rosa_bajito",
+  "caras": 1996
+ },
+ {
+  "objeto": "owalita_4",
+  "pieza": "2_owalita_4",
+  "color": "azul_cielo",
+  "caras": 54214
+ },
+ {
+  "objeto": "owalita_5_amarillo_pastel",
+  "pieza": "2_owalita_5",
+  "color": "amarillo_pastel",
+  "caras": 1954
+ },
+ {
+  "objeto": "owalita_5_morado",
+  "pieza": "2_owalita_5",
+  "color": "morado",
+  "caras": 4016
+ },
+ {
+  "objeto": "owalita_5_rosa_bajito",
+  "pieza": "2_owalita_5",
+  "color": "rosa_bajito",
+  "caras": 3362
+ },
+ {
+  "objeto": "owalita_5",
+  "pieza": "2_owalita_5",
+  "color": "azul_cielo",
+  "caras": 54230
+ },
+ {
+  "objeto": "estrella_1",
+  "pieza": "2_estrella_1",
+  "color": "amarillo_pastel",
+  "caras": 18520
+ },
+ {
+  "objeto": "estrella_2",
+  "pieza": "2_estrella_2",
+  "color": "amarillo_pastel",
+  "caras": 12662
+ },
+ {
+  "objeto": "estrella_3",
+  "pieza": "2_estrella_3",
+  "color": "amarillo_pastel",
+  "caras": 12652
+ },
+ {
+  "objeto": "estrella_4",
+  "pieza": "2_estrella_4",
+  "color": "amarillo_pastel",
+  "caras": 18464
+ },
+ {
+  "objeto": "vaso_amarillo_pastel",
+  "pieza": "3_vaso",
+  "color": "amarillo_pastel",
+  "caras": 28662
+ },
+ {
+  "objeto": "vaso_morado",
+  "pieza": "3_vaso",
+  "color": "morado",
+  "caras": 44686
+ },
+ {
+  "objeto": "vaso",
+  "pieza": "3_vaso",
+  "color": "rosa_bajito",
+  "caras": 160000
+ },
+ {
+  "objeto": "botella_amarillo_pastel",
+  "pieza": "3_botella",
+  "color": "amarillo_pastel",
+  "caras": 38388
+ },
+ {
+  "objeto": "botella_morado",
+  "pieza": "3_botella",
+  "color": "morado",
+  "caras": 160000
+ },
+ {
+  "objeto": "botella_rosa_bajito",
+  "pieza": "3_botella",
+  "color": "rosa_bajito",
+  "caras": 21280
+ },
+ {
+  "objeto": "botella",
+  "pieza": "3_botella",
+  "color": "azul_cielo",
+  "caras": 160000
+ },
+ {
+  "objeto": "base",
+  "pieza": "4_base",
+  "color": "beige",
+  "caras": 160000
+ },
+ {
+  "objeto": "base_texto",
+  "pieza": "4_base",
+  "color": "morado",
+  "caras": 23394
+ },
+ {
+  "objeto": "boton_whatsapp",
+  "pieza": "5_boton_whatsapp",
+  "color": "rosa_bajito",
+  "caras": 160000
+ },
+ {
+  "objeto": "boton_whatsapp_icono",
+  "pieza": "5_boton_whatsapp",
+  "color": "blanco",
+  "caras": 28098
+ },
+ {
+  "objeto": "cubo_whatsapp",
+  "pieza": "6_cubo_whatsapp",
+  "color": "beige",
+  "caras": 160000
+ },
+ {
+  "objeto": "cubo_whatsapp_icono",
+  "pieza": "6_cubo_whatsapp",
+  "color": "morado",
+  "caras": 22366
+ },
+ {
+  "objeto": "boton_tienda",
+  "pieza": "5_boton_tienda",
+  "color": "rosa_bajito",
+  "caras": 160000
+ },
+ {
+  "objeto": "boton_tienda_icono",
+  "pieza": "5_boton_tienda",
+  "color": "blanco",
+  "caras": 65854
+ },
+ {
+  "objeto": "cubo_tienda",
+  "pieza": "6_cubo_tienda",
+  "color": "beige",
+  "caras": 160000
+ },
+ {
+  "objeto": "cubo_tienda_icono",
+  "pieza": "6_cubo_tienda",
+  "color": "morado",
+  "caras": 52122
+ },
+ {
+  "objeto": "boton_instagram",
+  "pieza": "5_boton_instagram",
+  "color": "rosa_bajito",
+  "caras": 160000
+ },
+ {
+  "objeto": "boton_instagram_icono",
+  "pieza": "5_boton_instagram",
+  "color": "blanco",
+  "caras": 34864
+ },
+ {
+  "objeto": "cubo_instagram",
+  "pieza": "6_cubo_instagram",
+  "color": "beige",
+  "caras": 160000
+ },
+ {
+  "objeto": "cubo_instagram_icono",
+  "pieza": "6_cubo_instagram",
+  "color": "morado",
+  "caras": 27404
+ }
+]

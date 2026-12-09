@@ -1,0 +1,164 @@
+{
+ "choques_mm2": {
+  "owalita_1 × owalita_2": 0.0,
+  "owalita_1 × owalita_3": 0.0,
+  "owalita_1 × owalita_4": 0.0,
+  "owalita_1 × owalita_5": 0.0,
+  "owalita_1 × estrella_1": 0.0,
+  "owalita_1 × estrella_2": 0.0,
+  "owalita_1 × estrella_3": 0.0,
+  "owalita_1 × estrella_4": 0.0,
+  "owalita_1 × vaso": 0.0,
+  "owalita_1 × botella": 0.0,
+  "owalita_2 × owalita_3": 0.0,
+  "owalita_2 × owalita_4": 0.0,
+  "owalita_2 × owalita_5": 0.0,
+  "owalita_2 × estrella_1": 0.0,
+  "owalita_2 × estrella_2": 0.0,
+  "owalita_2 × estrella_3": 0.0,
+  "owalita_2 × estrella_4": 0.0,
+  "owalita_2 × vaso": 0.0,
+  "owalita_2 × botella": 0.0,
+  "owalita_3 × owalita_4": 0.0,
+  "owalita_3 × owalita_5": 0.0,
+  "owalita_3 × estrella_1": 0.0,
+  "owalita_3 × estrella_2": 0.0,
+  "owalita_3 × estrella_3": 0.0,
+  "owalita_3 × estrella_4": 0.0,
+  "owalita_3 × vaso": 0.0,
+  "owalita_3 × botella": 0.0,
+  "owalita_4 × owalita_5": 0.0,
+  "owalita_4 × estrella_1": 0.0,
+  "owalita_4 × estrella_2": 0.0,
+  "owalita_4 × estrella_3": 0.0,
+  "owalita_4 × estrella_4": 0.0,
+  "owalita_4 × vaso": 0.0,
+  "owalita_4 × botella": 0.0,
+  "owalita_5 × estrella_1": 0.0,
+  "owalita_5 × estrella_2": 0.0,
+  "owalita_5 × estrella_3": 0.0,
+  "owalita_5 × estrella_4": 0.0,
+  "owalita_5 × vaso": 0.0,
+  "owalita_5 × botella": 0.0,
+  "estrella_1 × estrella_2": 0.0,
+  "estrella_1 × estrella_3": 0.0,
+  "estrella_1 × estrella_4": 0.0,
+  "estrella_1 × vaso": 0.0,
+  "estrella_1 × botella": 0.0,
+  "estrella_2 × estrella_3": 0.0,
+  "estrella_2 × estrella_4": 0.0,
+  "estrella_2 × vaso": 0.0,
+  "estrella_2 × botella": 0.0,
+  "estrella_3 × estrella_4": 0.0,
+  "estrella_3 × vaso": 0.0,
+  "estrella_3 × botella": 0.0,
+  "estrella_4 × vaso": 0.0,
+  "estrella_4 × botella": 0.0,
+  "vaso × botella": 0.0
+ },
+ "apoyos": {
+  "owalita_1": "2 pernos",
+  "owalita_2": "2 pernos",
+  "owalita_3": "2 pernos",
+  "owalita_4": "2 pernos",
+  "owalita_5": "2 pernos",
+  "estrella_1": "perno",
+  "estrella_2": "perno",
+  "estrella_3": "perno",
+  "estrella_4": "perno",
+  "vaso": "lengüeta + pernos",
+  "botella": "lengüeta + pernos"
+ },
+ "pernos_panel": [
+  {
+   "x": -56.5,
+   "y": 140.6,
+   "d": 1.6
+  },
+  {
+   "x": -48.8,
+   "y": 136.1,
+   "d": 1.6
+  },
+  {
+   "x": -32.6,
+   "y": 164.6,
+   "d": 1.6
+  },
+  {
+   "x": -28.1,
+   "y": 156.8,
+   "d": 1.6
+  },
+  {
+   "x": -0.0,
+   "y": 173.8,
+   "d": 1.6
+  },
+  {
+   "x": -0.0,
+   "y": 164.8,
+   "d": 1.6
+  },
+  {
+   "x": 32.7,
+   "y": 164.6,
+   "d": 1.6
+  },
+  {
+   "x": 28.2,
+   "y": 156.8,
+   "d": 1.6
+  },
+  {
+   "x": 56.6,
+   "y": 140.6,
+   "d": 1.6
+  },
+  {
+   "x": 48.8,
+   "y": 136.1,
+   "d": 1.6
+  },
+  {
+   "x": -67.2,
+   "y": 120.1,
+   "d": 1.6
+  },
+  {
+   "x": -18.1,
+   "y": 174.2,
+   "d": 1.6
+  },
+  {
+   "x": 18.1,
+   "y": 174.2,
+   "d": 1.6
+  },
+  {
+   "x": 67.2,
+   "y": 120.1,
+   "d": 1.6
+  },
+  {
+   "x": -66.3,
+   "y": 80.1,
+   "d": 2.0
+  },
+  {
+   "x": -66.5,
+   "y": 51.2,
+   "d": 2.0
+  },
+  {
+   "x": 64.5,
+   "y": 83.8,
+   "d": 2.0
+  },
+  {
+   "x": 64.4,
+   "y": 63.8,
+   "d": 2.0
+  }
+ ]
+}
