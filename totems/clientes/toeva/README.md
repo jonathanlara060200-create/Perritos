@@ -32,3 +32,5 @@ Pendiente al retomar:
 - Bocetos v2 (botella caricatura): "quedó culerísimo".
 - Referencia del dueño: xaro.com.mx (expositores NFC). Sus reglas: una placa delgada y plana parada en una base delgada; silueta recortada (arco, cuadro o la forma del producto: costal de café, botella, zapato) en el mismo plano; 2–3 colores con mucho contraste; logo arriba + columna ícono/QR; "Acerca tu celular" en la base; sin relieves de colores.
 - v3 (construir_toeva_v3.py → totem_v3/, render_v3/): arco beige + vaso (izq., en espejo) y botella (der.) recortados en el mismo plano con su dibujo en línea negra y tapas rosa; TOEVA/AND MORE/· thermos · markers ·; WhatsApp e Instagram con su QR de 38 mm; base delgada de 8 mm con 3 botones NFC rosa (WhatsApp, Tienda, Instagram). Colores: beige, negro, rosa bajito.
+- v3 RECHAZADA: "muy básico, como hecho con cartón". El dueño va a generar imágenes con IA para escoger un diseño (prompt en PROMPT_imagen_ia.md) y me lo manda como referencia.
+- Aprendizaje: necesita profundidad (capas encimadas de distinto grosor, biseles, sombra entre capas). Una placa plana con dibujo de línea se ve pobre.
