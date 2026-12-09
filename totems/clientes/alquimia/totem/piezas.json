@@ -2,11 +2,11 @@
  {
   "objeto": "panel",
   "pieza": "1_panel",
-  "color": "fucsia",
+  "color": "blanco",
   "caras": 160000
  },
  {
-  "objeto": "panel_rosa",
+  "objeto": "panel_marco",
   "pieza": "1_panel",
   "color": "rosa_bajito",
   "caras": 160000
@@ -14,25 +14,25 @@
  {
   "objeto": "panel_logo",
   "pieza": "1_panel",
-  "color": "blanco",
+  "color": "rosa_bajito",
   "caras": 160000
  },
  {
   "objeto": "panel_logo_chico",
   "pieza": "1_panel",
-  "color": "blanco",
+  "color": "rosa_bajito",
   "caras": 160000
  },
  {
   "objeto": "panel_espalda_texto",
   "pieza": "1_panel",
-  "color": "blanco",
+  "color": "rosa_bajito",
   "caras": 160000
  },
  {
   "objeto": "sol",
   "pieza": "2_sol",
-  "color": "blanco",
+  "color": "amarillo_pastel",
   "caras": 160000
  },
  {
@@ -56,31 +56,31 @@
  {
   "objeto": "rama_izq",
   "pieza": "3_rama_izq",
-  "color": "blanco",
+  "color": "rosa_bajito",
   "caras": 160000
  },
  {
   "objeto": "rama_der",
   "pieza": "3_rama_der",
-  "color": "blanco",
+  "color": "rosa_bajito",
   "caras": 160000
  },
  {
   "objeto": "base",
   "pieza": "4_base",
-  "color": "fucsia",
+  "color": "blanco",
   "caras": 160000
  },
  {
   "objeto": "base_texto",
   "pieza": "4_base",
-  "color": "blanco",
+  "color": "rosa_bajito",
   "caras": 23402
  },
  {
   "objeto": "boton_whatsapp",
   "pieza": "5_boton_whatsapp",
-  "color": "fucsia",
+  "color": "rosa_bajito",
   "caras": 160000
  },
  {
@@ -98,13 +98,13 @@
  {
   "objeto": "cubo_whatsapp_icono",
   "pieza": "6_cubo_whatsapp",
-  "color": "fucsia",
+  "color": "rosa_bajito",
   "caras": 22366
  },
  {
   "objeto": "boton_instagram",
   "pieza": "5_boton_instagram",
-  "color": "fucsia",
+  "color": "rosa_bajito",
   "caras": 160000
  },
  {
@@ -122,13 +122,13 @@
  {
   "objeto": "cubo_instagram_icono",
   "pieza": "6_cubo_instagram",
-  "color": "fucsia",
+  "color": "rosa_bajito",
   "caras": 27404
  },
  {
   "objeto": "boton_resenas",
   "pieza": "5_boton_resenas",
-  "color": "fucsia",
+  "color": "rosa_bajito",
   "caras": 160000
  },
  {
@@ -146,7 +146,7 @@
  {
   "objeto": "cubo_resenas_icono",
   "pieza": "6_cubo_resenas",
-  "color": "fucsia",
+  "color": "rosa_bajito",
   "caras": 25142
  }
 ]
