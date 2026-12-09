@@ -42,21 +42,21 @@ MAX_CARAS = 160000
 # ---------------------------------------------------------------- medidas de diseño (mm)
 ALTO_BASE, SLOT_DEPTH = 20.0, 10.0
 PANEL_T = 6.0
-ARCO_C, ARCO_R = (0.0, 100.0), 62.0                # arco: centro y radio (arriba llega a 162)
+ARCO_C, ARCO_R = (0.0, 108.0), 74.0                # arco: centro y radio (148 mm de ancho, arriba llega a 182)
 BORDE = 8.0                                        # marco fucsia
 HUNDIDO = 1.0                                      # el interior queda 1 mm abajo del marco
-TAB_W = 90.0
-WORD_W, WORD_C = 96.0, (0.0, 86.0)                 # "Alquimia"
-SOL_W, SOL_C = 44.0, (0.0, 152.0)                  # sol (pieza aparte, rompe el arco)
-RAMA_W, RAMA_C = 16.5, (27.0, 120.0)               # ramitas del logo dentro del panel (±x)
-ESTRELLAS = [(150, 10.0), (32, 9.0), (60, 7.5)]     # (ángulo sobre el arco, radio) estrellas amarillas
-RAMA3D_ALTO, RAMA3D_X = 60.0, 74.0                 # ramitas 3D paradas en la base (±x)
-BASE_W, BASE_Y0, BASE_Y1 = 200.0, -62.0, 14.0
+TAB_W = 104.0
+WORD_W, WORD_C = 112.0, (0.0, 92.0)                 # "Alquimia"
+SOL_W, SOL_C = 48.0, (0.0, 173.0)                  # sol (pieza aparte, rompe el arco)
+RAMA_W, RAMA_C = 19.0, (32.0, 137.0)               # ramitas del logo dentro del panel (±x)
+ESTRELLAS = [(148, 11.0), (30, 10.0), (58, 8.0)]     # (ángulo sobre el arco, radio) estrellas amarillas
+RAMA3D_ALTO, RAMA3D_X = 66.0, 70.0                 # ramitas 3D paradas en la base (±x)
+BASE_W, BASE_Y0, BASE_Y1 = 176.0, -62.0, 14.0
 FRONT_Z = 6.0
 BTN_D, BTN_HUECO = 32.0, 4.0
 BTN_ALTO = BTN_HUECO + 3.5
 TAG_D, TAG_PROF = 25.0 + 0.6, 1.0
-BTN_X, BTN_Y = (-50.0, 0.0, 50.0), -30.0
+BTN_X, BTN_Y = (-52.0, 0.0, 52.0), -30.0
 CUBO_W, CUBO_H, CUBO_T, CUBO_Y = 18.0, 22.0, 8.0, -9.0
 
 
@@ -206,7 +206,7 @@ def rel_palabra(k):
 
 
 # ================================================================ PANEL (pieza 1): fucsia + rosa bajito + blanco
-rp = R.Rejilla(-66, 66, ALTO_BASE - SLOT_DEPTH - 1, ARCO_C[1] + ARCO_R + 2, res=0.1)
+rp = R.Rejilla(-78, 78, ALTO_BASE - SLOT_DEPTH - 1, ARCO_C[1] + ARCO_R + 2, res=0.1)
 silueta = arco(rp)
 tab = (np.abs(rp.X) <= TAB_W / 2) & (rp.Y >= ALTO_BASE - SLOT_DEPTH) & (rp.Y <= ALTO_BASE + 1)
 panel = silueta | tab
@@ -226,8 +226,8 @@ def _caja(m):
 r_izq, r_der = _caja(r_izq), _caja(r_der)
 ramas_p = (imagen_en(rp, r_izq, -RAMA_C[0], RAMA_C[1], RAMA_W) | imagen_en(rp, r_der, RAMA_C[0], RAMA_C[1], RAMA_W)) & interior
 ramas_p = rp.offset(ramas_p, 0.15) & interior                     # tallitos un poco más gruesos
-lema = (texto_espaciado(rp, "EL SECRETO DE", 4.0, 0, Y_LINEA - 10, 1.0, FONT_LEMA)
-        | texto_espaciado(rp, "TU MEJOR VERSIÓN", 4.0, 0, Y_LINEA - 17, 1.0, FONT_LEMA)) & interior
+lema = (texto_espaciado(rp, "EL SECRETO DE", 4.6, 0, Y_LINEA - 11, 1.2, FONT_LEMA)
+        | texto_espaciado(rp, "TU MEJOR VERSIÓN", 4.6, 0, Y_LINEA - 19, 1.0, FONT_LEMA)) & interior
 logo_grande = palabra
 logo_chico = limpiar(rp, est_ia | est_ab | lineas | ramas_p | lema, 0.2) & ~logo_grande
 blanco = logo_grande | logo_chico
@@ -239,7 +239,7 @@ espalda = rp.texto([("Hecho por", 6.5, 0, cy + 12), ("Ajolote de Bolsillo", 10, 
 PERNOS = []
 
 # ================================================================ PIEZAS AL FRENTE (z0 = cara del marco)
-rl = R.Rejilla(-104, 104, ALTO_BASE - 8, 192, res=0.1)
+rl = R.Rejilla(-104, 104, ALTO_BASE - 8, 205, res=0.1)
 panel_l = arco(rl)
 # sol: rayos tal cual + disco central sólido (para que sea una sola pieza); el anillo queda grabado
 sol_img = recorte("sol")
