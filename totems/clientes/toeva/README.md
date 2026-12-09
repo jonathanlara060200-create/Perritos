@@ -27,3 +27,8 @@ Pendiente al retomar:
 - No se pudo abrir toeva-rewards.pages.dev: la red de la sesión lo bloquea.
 - Concepto elegido por el reporte: "Termo Toeva", una botella tipo free sip estilo sticker sobre la base NFC. Colores: beige + negro + rosa bajito (QR en blanco). Fuente TOEVA: Lilita One (vendor/fonts, OFL).
 - boceto_v2.png: **A1** con la mascota asomándose y **A2** sin mascota (corazón "&" colgando del asa + 2 destellos). Pendiente: que el dueño elija (ojo: en la v1 había pedido quitar la muñeca).
+
+## Etapa: bocetos v2 RECHAZADOS → v3 estilo expositor plano (Xaro) (2026-12-09)
+- Bocetos v2 (botella caricatura): "quedó culerísimo".
+- Referencia del dueño: xaro.com.mx (expositores NFC). Sus reglas: una placa delgada y plana parada en una base delgada; silueta recortada (arco, cuadro o la forma del producto: costal de café, botella, zapato) en el mismo plano; 2–3 colores con mucho contraste; logo arriba + columna ícono/QR; "Acerca tu celular" en la base; sin relieves de colores.
+- v3 (construir_toeva_v3.py → totem_v3/, render_v3/): arco beige + vaso (izq., en espejo) y botella (der.) recortados en el mismo plano con su dibujo en línea negra y tapas rosa; TOEVA/AND MORE/· thermos · markers ·; WhatsApp e Instagram con su QR de 38 mm; base delgada de 8 mm con 3 botones NFC rosa (WhatsApp, Tienda, Instagram). Colores: beige, negro, rosa bajito.

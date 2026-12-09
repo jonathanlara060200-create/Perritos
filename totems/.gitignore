@@ -12,3 +12,4 @@ blender/impresion/
 clientes/*/totem/*.blend*
 clientes/*/impresion/stl/
 clientes/*/impresion/stl_ensamble/
+clientes/*/totem_*/*.blend*
