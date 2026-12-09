@@ -18,6 +18,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("entrada"); ap.add_argument("salida")
 ap.add_argument("--diam", type=float, default=25.6); ap.add_argument("--prof", type=float, default=1.4)
 ap.add_argument("--no-voltear", action="store_true")
+ap.add_argument("--encerrado", type=float, default=None, help="hueco CERRADO de esta altura (mm) a --piso de la cara: el tag se mete con una pausa")
 ap.add_argument("--piso", type=float, default=None, help="deja el tag a esta distancia (mm) de la cara del ícono: hueco hondo desde atrás")
 a = ap.parse_args()
 
@@ -69,11 +70,18 @@ for gid, gname, partes in grupos:
     cx, cy = (w[:, 0].min() + w[:, 0].max()) / 2, (w[:, 1].min() + w[:, 1].max()) / 2
     zi = np.mean([(vv + oo)[:, 2].mean() for j, (_, _, oo, vv, _) in enumerate(datos) if j != i_c])
     icono_arriba = zi > (z0 + z1) / 2
-    if a.piso is not None:                                         # hueco hondo: el tag queda pegadito a la cara del ícono
-        a.prof = (z1 - z0) - a.piso
-    zc = z0 if icono_arriba else z1 - a.prof                       # el hueco va en la cara contraria al ícono
-    cil = mf.Manifold.cylinder(a.prof + 1.0, a.diam / 2, a.diam / 2, circular_segments=160)
-    cil = cil.translate([cx - off[0], cy - off[1], (zc - (1.0 if icono_arriba else 0.0)) - off[2]])
+    if a.encerrado is not None:                                    # cavidad cerrada pegada a la cara del ícono (se rellena encima)
+        piso = a.piso if a.piso is not None else 0.8
+        zc = (z1 - piso - a.encerrado) if icono_arriba else (z0 + piso)
+        cil = mf.Manifold.cylinder(a.encerrado, a.diam / 2, a.diam / 2, circular_segments=160)
+        cil = cil.translate([cx - off[0], cy - off[1], zc - off[2]])
+        a.prof = a.encerrado
+    else:
+        if a.piso is not None:                                     # hueco hondo: el tag queda pegadito a la cara del ícono
+            a.prof = (z1 - z0) - a.piso
+        zc = z0 if icono_arriba else z1 - a.prof                   # el hueco va en la cara contraria al ícono
+        cil = mf.Manifold.cylinder(a.prof + 1.0, a.diam / 2, a.diam / 2, circular_segments=160)
+        cil = cil.translate([cx - off[0], cy - off[1], (zc - (1.0 if icono_arriba else 0.0)) - off[2]])
     res = (a_manifold(v, t) - cil).to_mesh()
     vn = np.asarray(res.vert_properties)[:, :3].astype(float); tn = np.asarray(res.tri_verts).astype(np.int64)
     if mf.Manifold(res).volume() <= 0.2 * vols[i_c]:
@@ -105,7 +113,11 @@ for gid, gname, partes in grupos:
             w2[:, 2] -= fr * g
             cambios[(ar, od)] = (w2 - oo, tt2)
         print(f"   cara aplanada (estaba abombada {np.nanmax(prof) - np.nanmin(prof):.2f} mm)")
-    print(f"botón {gname or gid}: hueco Ø{a.diam} × {a.prof} mm en la cara {'de abajo' if icono_arriba else 'de arriba'}"
+    if a.encerrado is not None:
+        print(f"botón {gname or gid}: cavidad CERRADA Ø{a.diam} de {a.piso if a.piso is not None else 0.8:.1f} a "
+              f"{(a.piso if a.piso is not None else 0.8) + a.encerrado:.1f} mm desde la cara · volteado boca abajo")
+    else:
+      print(f"botón {gname or gid}: hueco Ø{a.diam} × {a.prof} mm en la cara {'de abajo' if icono_arriba else 'de arriba'}"
           f"{' · volteado boca abajo' if voltear else ''} · volumen {vols[i_c]:.0f} → {mf.Manifold(res).volume():.0f} mm³")
 
 if not cambios:
@@ -128,8 +140,20 @@ for (arch, oid), (v, t) in cambios.items():
     mo = re.search(r'<object\b[^>]*\bid="%s"[^>]*>' % re.escape(oid), s)
     i0 = s.index("<mesh", mo.end()); i1 = s.index("</mesh>", i0) + len("</mesh>")
     textos[arch] = s[:i0] + malla_xml(v, t) + s[i1:]
+extra = {}
+if a.encerrado is not None:                                          # pausa para meter el tag justo antes de taparlo
+    piso = a.piso if a.piso is not None else 0.8
+    tz = round(piso + a.encerrado + 0.2, 2)
+    extra["Metadata/custom_gcode_per_layer.xml"] = (
+        '<?xml version="1.0" encoding="utf-8"?>\n<custom_gcodes_per_layer>\n<plate>\n<plate_info id="1"/>\n'
+        f'<layer top_z="{tz}" type="1" extruder="1" color="" extra="" gcode="PAUSE"/>\n'
+        '<mode value="MultiAsSingle"/>\n</plate>\n</custom_gcodes_per_layer>\n').encode()
+    print(f"pausa agregada al empezar la capa de {tz} mm (para meter los tags)")
 with zipfile.ZipFile(a.salida, "w", zipfile.ZIP_DEFLATED) as zout:
+    for n, d in extra.items():
+        if n not in zin.namelist():
+            zout.writestr(n, d)
     for info in zin.infolist():
-        data = textos[info.filename].encode("utf-8") if info.filename in textos else zin.read(info.filename)
+        data = textos[info.filename].encode("utf-8") if info.filename in textos else extra.get(info.filename, zin.read(info.filename))
         zout.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED)
 print("listo:", a.salida)
