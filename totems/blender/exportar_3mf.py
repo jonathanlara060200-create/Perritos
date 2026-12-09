@@ -5,7 +5,7 @@ Lee impresion/stl/<pieza>/*.stl y impresion/placas.json. Escribe impresion/3mf/p
 
 Cada pieza es UN objeto con varias partes (una por color). Cada parte lleva:
 - su ranura del CFS (metadata "extruder" en Metadata/model_settings.config, formato OrcaSlicer/Creality Print)
-- su color como material estándar 3MF (basematerials), por si el programa no lee la metadata anterior.
+- SIN colores guardados (basematerials): la app de Creality del celular no abre 3MF que los traen.
 """
 import json
 import pathlib
@@ -68,13 +68,12 @@ def placa(n, info):
 
     colores = [info["ranuras_cfs"][k] for k in sorted(info["ranuras_cfs"], key=int)]
     res, build, cfg_obj = [], [], []
-    res.append('<basematerials id="1">' + "".join(f'<base name="{c}" displaycolor="{FIL[c]}FF"/>' for c in colores) + "</basematerials>")
     oid = 2
     for i, pz in enumerate(piezas):
         comp_ids, cfg_parts = [], []
         for nombre_parte, color, m in pz["partes"]:
             mm = m.copy(); mm.apply_translation([-pz["centro"][0], -pz["centro"][1], -pz["zmin"]])
-            res.append(f'<object id="{oid}" type="model" pid="1" pindex="{colores.index(color)}" name="{nombre_parte}">{malla_xml(mm)}</object>')
+            res.append(f'<object id="{oid}" type="model" name="{nombre_parte}">{malla_xml(mm)}</object>')
             comp_ids.append(oid)
             cfg_parts.append(f'<part id="{oid}" subtype="normal_part"><metadata key="name" value="{nombre_parte}"/>'
                              f'<metadata key="extruder" value="{ranura[color]}"/></part>')
