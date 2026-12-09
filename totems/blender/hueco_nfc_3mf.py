@@ -157,3 +157,6 @@ with zipfile.ZipFile(a.salida, "w", zipfile.ZIP_DEFLATED) as zout:
         data = textos[info.filename].encode("utf-8") if info.filename in textos else extra.get(info.filename, zin.read(info.filename))
         zout.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED)
 print("listo:", a.salida)
+# siempre soldar al final: mallas cerradas para que el laminador no pida "reparar"
+import subprocess, pathlib
+subprocess.run([sys.executable, str(pathlib.Path(__file__).with_name("soldar_3mf.py")), a.salida], check=True)

@@ -57,7 +57,10 @@ def placa(n, info):
         partes = []
         for f in sorted((IMP / "stl" / p).glob("*.stl")):
             color = f.stem.split("__")[1]
-            m = trimesh.load(f, process=False)
+            m = trimesh.load(f, process=True)                       # une vértices repetidos: malla cerrada (si no, el laminador pide "reparar")
+            m.merge_vertices(digits_vertex=4)
+            if m.volume < 0:
+                m.invert()
             partes.append((f.stem.split("__")[2], color, m))
         lo = np.min([m.bounds[0] for _, _, m in partes], axis=0); hi = np.max([m.bounds[1] for _, _, m in partes], axis=0)
         piezas.append(dict(nombre=p, partes=partes, caja=(hi[0] - lo[0], hi[1] - lo[1]), centro=(lo + hi) / 2, zmin=lo[2]))
