@@ -1,0 +1,77 @@
+{
+ "_nota": "Placas de impresión del tótem Toeva & More (solo colores del taller). Orden sugerido: 1 → 2 → 3 → 4",
+ "placas": {
+  "1": [
+   "1_panel"
+  ],
+  "2": [
+   "2_owalita_1",
+   "2_owalita_2",
+   "2_owalita_3",
+   "2_owalita_4",
+   "2_owalita_5",
+   "2_estrella_1",
+   "2_estrella_2",
+   "2_estrella_3",
+   "2_estrella_4",
+   "3_vaso",
+   "3_botella"
+  ],
+  "3": [
+   "4_base"
+  ],
+  "4": [
+   "5_boton_whatsapp",
+   "5_boton_tienda",
+   "5_boton_instagram",
+   "6_cubo_whatsapp",
+   "6_cubo_tienda",
+   "6_cubo_instagram"
+  ]
+ },
+ "ranuras": {
+  "1": {
+   "1": "beige",
+   "2": "rosa_bajito",
+   "3": "negro",
+   "4": "morado"
+  },
+  "2": {
+   "1": "rosa_bajito",
+   "2": "azul_cielo",
+   "3": "amarillo_pastel",
+   "4": "morado"
+  },
+  "3": {
+   "1": "beige",
+   "2": "morado"
+  },
+  "4": {
+   "1": "rosa_bajito",
+   "2": "blanco",
+   "3": "beige",
+   "4": "morado"
+  }
+ },
+ "boca_abajo": [
+  "1_panel",
+  "2_owalita_1",
+  "2_owalita_2",
+  "2_owalita_3",
+  "2_owalita_4",
+  "2_owalita_5",
+  "2_estrella_1",
+  "2_estrella_2",
+  "2_estrella_3",
+  "2_estrella_4",
+  "3_vaso",
+  "3_botella",
+  "5_boton_whatsapp",
+  "5_boton_tienda",
+  "5_boton_instagram",
+  "6_cubo_whatsapp",
+  "6_cubo_tienda",
+  "6_cubo_instagram"
+ ],
+ "_nota_boca_abajo": "Estas piezas se imprimen con la cara al frente sobre la cama (acabado liso). La base va boca arriba por su rampa."
+}
