@@ -18,3 +18,9 @@ Proyecto de exhibidores impresos en 3D (Creality SparkX i7 + CFS Lite).
 - `tools/verificar_qr.py`: escanea los QR de un render y los compara con los links esperados.
 - Habilidades del proyecto en `.claude/skills/` (adaptadas de obra/superpowers, MIT): `tienda-3d-etapas`,
   `verificar-antes-de-entregar`, `diagnosticar-impresion`, `cotizar-impresion`.
+
+### La Misión · 9-dic-2026
+- 3MF ligeros (`impresion/3mf_ligero/`, `aligerar_3mf.py`) y sin colores guardados (`quitar_colores_3mf.py`):
+  la app de Creality del celular no abría los archivos con basematerials. Probado por el dueño (pruebas A–J).
+- "ACERCA TU CELULAR" ahora es una plaquita aparte (100 × 15.1 × 2 mm, verde con letras blancas de 0.8 mm),
+  impresa boca abajo y metida en un hueco de la rampa de la base (`plaquita_acerca.py`). Aprobado por el dueño.
