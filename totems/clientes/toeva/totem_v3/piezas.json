@@ -1,0 +1,74 @@
+[
+ {
+  "objeto": "placa",
+  "pieza": "1_placa",
+  "color": "beige",
+  "caras": 160000
+ },
+ {
+  "objeto": "placa_negro",
+  "pieza": "1_placa",
+  "color": "negro",
+  "caras": 160000
+ },
+ {
+  "objeto": "placa_rosa",
+  "pieza": "1_placa",
+  "color": "rosa_bajito",
+  "caras": 160000
+ },
+ {
+  "objeto": "placa_espalda",
+  "pieza": "1_placa",
+  "color": "rosa_bajito",
+  "caras": 160000
+ },
+ {
+  "objeto": "base",
+  "pieza": "2_base",
+  "color": "beige",
+  "caras": 160000
+ },
+ {
+  "objeto": "base_texto",
+  "pieza": "2_base",
+  "color": "negro",
+  "caras": 10742
+ },
+ {
+  "objeto": "boton_whatsapp",
+  "pieza": "3_boton_whatsapp",
+  "color": "rosa_bajito",
+  "caras": 160000
+ },
+ {
+  "objeto": "boton_whatsapp_icono",
+  "pieza": "3_boton_whatsapp",
+  "color": "negro",
+  "caras": 22366
+ },
+ {
+  "objeto": "boton_tienda",
+  "pieza": "3_boton_tienda",
+  "color": "rosa_bajito",
+  "caras": 160000
+ },
+ {
+  "objeto": "boton_tienda_icono",
+  "pieza": "3_boton_tienda",
+  "color": "negro",
+  "caras": 52122
+ },
+ {
+  "objeto": "boton_instagram",
+  "pieza": "3_boton_instagram",
+  "color": "rosa_bajito",
+  "caras": 160000
+ },
+ {
+  "objeto": "boton_instagram_icono",
+  "pieza": "3_boton_instagram",
+  "color": "negro",
+  "caras": 27404
+ }
+]
