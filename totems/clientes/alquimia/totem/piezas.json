@@ -21,7 +21,7 @@
   "objeto": "panel_logo_chico",
   "pieza": "1_panel",
   "color": "blanco",
-  "caras": 71280
+  "caras": 160000
  },
  {
   "objeto": "panel_espalda_texto",
@@ -39,19 +39,19 @@
   "objeto": "estrella_1",
   "pieza": "3_estrella_1",
   "color": "amarillo_pastel",
-  "caras": 25434
+  "caras": 30724
  },
  {
   "objeto": "estrella_2",
   "pieza": "3_estrella_2",
   "color": "amarillo_pastel",
-  "caras": 20678
+  "caras": 25462
  },
  {
   "objeto": "estrella_3",
   "pieza": "3_estrella_3",
   "color": "amarillo_pastel",
-  "caras": 14544
+  "caras": 16436
  },
  {
   "objeto": "rama_izq",
