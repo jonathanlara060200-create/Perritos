@@ -383,7 +383,8 @@ for icono, x in zip(BOTONES, BTN_X):
     z0 = ALTO_BASE - BTN_HUECO
     ztop = z0 + R.almohada(rbt.dist(disco_b), BTN_ALTO, R_CANTO)
     icm = pegar(rbt, icono, x, BTN_Y, 16.0) & rbt.offset(disco_b, -2.0)
-    cuerpo(f"boton_{icono}", f"3_boton_{icono}", ROSA, rbt, disco_b, np.where(icm, ztop - INLAY, ztop), z0, parado=False)
+    cuerpo(f"boton_{icono}", f"3_boton_{icono}", ROSA, rbt, disco_b, np.where(icm, ztop - INLAY, ztop),
+           np.where((rbt.X - x) ** 2 + (rbt.Y - BTN_Y) ** 2 <= (25.6 / 2) ** 2, z0 + 1.4, z0), parado=False)  # hueco Ø25.6 × 1.4 para el tag NFC (abajo)
     cuerpo(f"boton_{icono}_icono", f"3_boton_{icono}", NEGRO, rbt, icm, ztop, ztop - INLAY, parado=False)
 
 bpy.ops.wm.save_as_mainfile(filepath=str(OUT / "totem.blend"))

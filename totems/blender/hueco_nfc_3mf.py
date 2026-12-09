@@ -1,0 +1,114 @@
+"""Agrega el hueco para el tag NFC (Ø25 mm) a los BOTONES de un 3MF ya exportado y los voltea boca abajo.
+
+- Detecta los botones: piezas con un disco de ~30–34 mm de diámetro (cuerpo) + su ícono.
+- Al cuerpo le resta un hueco Ø25.6 × 1.4 mm en la cara de ABAJO (la que va dentro de la base).
+- Voltea el botón boca abajo (ícono sobre la cama → cara lisa; el hueco queda arriba, sin puentes).
+- Lo demás del archivo (colores/extrusores, placas, ajustes del laminador) no se toca.
+
+Uso:  python3 totems/blender/hueco_nfc_3mf.py entrada.3mf salida.3mf [--diam 25.6] [--prof 1.4] [--no-voltear]
+"""
+import argparse, io, re, sys, zipfile
+import numpy as np
+import manifold3d as mf
+import trimesh
+import xml.etree.ElementTree as ET
+
+NS = "{http://schemas.microsoft.com/3dmanufacturing/core/2015/02}"
+ap = argparse.ArgumentParser()
+ap.add_argument("entrada"); ap.add_argument("salida")
+ap.add_argument("--diam", type=float, default=25.6); ap.add_argument("--prof", type=float, default=1.4)
+ap.add_argument("--no-voltear", action="store_true")
+a = ap.parse_args()
+
+zin = zipfile.ZipFile(a.entrada)
+textos = {n: zin.read(n).decode("utf-8") for n in zin.namelist() if n.endswith(".model")}
+mallas = {}          # (archivo, id) → (v, t)
+for n, s in textos.items():
+    for ob in ET.fromstring(s).iter(NS + "object"):
+        m = ob.find(NS + "mesh")
+        if m is not None:
+            v = np.array([[float(x.get(k)) for k in "xyz"] for x in m.find(NS + "vertices")])
+            t = np.array([[int(x.get(k)) for k in ("v1", "v2", "v3")] for x in m.find(NS + "triangles")], np.int64)
+            mallas[(n, ob.get("id"))] = (v, t)
+# grupos (objetos con componentes)
+raiz = "3D/3dmodel.model"
+grupos = []
+for ob in ET.fromstring(textos[raiz]).iter(NS + "object"):
+    comps = list(ob.iter(NS + "component"))
+    if not comps:
+        continue
+    partes = []
+    for c in comps:
+        ruta = c.get("{http://schemas.microsoft.com/3dmanufacturing/production/2015/06}path")
+        arch = ruta.lstrip("/") if ruta else raiz
+        tr = [float(x) for x in c.get("transform").split()] if c.get("transform") else [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]
+        partes.append((arch, c.get("objectid"), np.array(tr[9:12])))
+    grupos.append((ob.get("id"), ob.get("name"), partes))
+
+
+def a_manifold(v, t):
+    tm = trimesh.Trimesh(v, t, process=True)                       # une vértices repetidos (si no, manifold lo ve vacío)
+    m = mf.Manifold(mf.Mesh(vert_properties=np.asarray(tm.vertices, np.float32), tri_verts=np.asarray(tm.faces, np.uint32)))
+    if m.is_empty():
+        sys.exit(f"malla no cerrada, no la toco ({m.status()})")
+    return m
+
+
+cambios = {}
+for gid, gname, partes in grupos:
+    datos = [(arch, oid, off, *mallas[(arch, oid)]) for arch, oid, off in partes if (arch, oid) in mallas]
+    if len(datos) < 2:
+        continue
+    vols = [a_manifold(v, t).volume() for *_, v, t in datos]
+    i_c = int(np.argmax(vols)); arch, oid, off, v, t = datos[i_c]
+    w = v + off; ext = w.max(0) - w.min(0)
+    if not (30 <= ext[0] <= 34 and 30 <= ext[1] <= 34 and abs(ext[0] - ext[1]) < 0.6 and 4 <= ext[2] <= 12):
+        continue                                                   # no es botón (cubos, etc.)
+    z0, z1 = w[:, 2].min(), w[:, 2].max()
+    cx, cy = (w[:, 0].min() + w[:, 0].max()) / 2, (w[:, 1].min() + w[:, 1].max()) / 2
+    zi = np.mean([(vv + oo)[:, 2].mean() for j, (_, _, oo, vv, _) in enumerate(datos) if j != i_c])
+    icono_arriba = zi > (z0 + z1) / 2
+    zc = z0 if icono_arriba else z1 - a.prof                       # el hueco va en la cara contraria al ícono
+    cil = mf.Manifold.cylinder(a.prof + 1.0, a.diam / 2, a.diam / 2, circular_segments=160)
+    cil = cil.translate([cx - off[0], cy - off[1], (zc - (1.0 if icono_arriba else 0.0)) - off[2]])
+    res = (a_manifold(v, t) - cil).to_mesh()
+    vn = np.asarray(res.vert_properties)[:, :3].astype(float); tn = np.asarray(res.tri_verts).astype(np.int64)
+    if mf.Manifold(res).volume() <= 0.5 * vols[i_c]:
+        sys.exit(f"el resultado del botón {gname or gid} salió mal; no escribo nada")
+    nuevo = {(arch, oid): (vn, tn)}
+    voltear = icono_arriba and not a.no_voltear
+    for j, (ar, od, oo, vv, tt) in enumerate(datos):
+        vv2, tt2 = nuevo.get((ar, od), (vv, tt))
+        if voltear:                                                 # giro de 180° sobre X alrededor del botón
+            ww = vv2 + oo
+            ww = np.column_stack([ww[:, 0], 2 * cy - ww[:, 1], (z0 + z1) - ww[:, 2]])
+            vv2 = ww - oo
+        cambios[(ar, od)] = (vv2, tt2)
+    print(f"botón {gname or gid}: hueco Ø{a.diam} × {a.prof} mm en la cara {'de abajo' if icono_arriba else 'de arriba'}"
+          f"{' · volteado boca abajo' if voltear else ''} · volumen {vols[i_c]:.0f} → {mf.Manifold(res).volume():.0f} mm³")
+
+if not cambios:
+    sys.exit("No encontré botones en el archivo.")
+
+
+def malla_xml(v, t):
+    o = io.StringIO(); o.write("<mesh><vertices>")
+    for x, y, z in v:
+        o.write(f'<vertex x="{x:.5f}" y="{y:.5f}" z="{z:.5f}"/>')
+    o.write("</vertices><triangles>")
+    for p, q, r in t:
+        o.write(f'<triangle v1="{p}" v2="{q}" v3="{r}"/>')
+    o.write("</triangles></mesh>")
+    return o.getvalue()
+
+
+for (arch, oid), (v, t) in cambios.items():
+    s = textos[arch]
+    mo = re.search(r'<object\b[^>]*\bid="%s"[^>]*>' % re.escape(oid), s)
+    i0 = s.index("<mesh", mo.end()); i1 = s.index("</mesh>", i0) + len("</mesh>")
+    textos[arch] = s[:i0] + malla_xml(v, t) + s[i1:]
+with zipfile.ZipFile(a.salida, "w", zipfile.ZIP_DEFLATED) as zout:
+    for info in zin.infolist():
+        data = textos[info.filename].encode("utf-8") if info.filename in textos else zin.read(info.filename)
+        zout.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED)
+print("listo:", a.salida)

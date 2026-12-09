@@ -363,7 +363,8 @@ for icono, x in zip(("whatsapp", "instagram", "resenas"), BTN_X):
     lado = int(round(18.0 / rbt.res)); ic = icono_mascara(icono, lado)
     icm = np.zeros_like(disco_b); r0 = int(round((rbt.y1 - BTN_Y) / rbt.res)) - lado // 2; c0 = int(round((x - rbt.x0) / rbt.res)) - lado // 2
     icm[r0:r0 + lado, c0:c0 + lado] = ic; icm &= rbt.offset(disco_b, -2.0)
-    cuerpo(f"boton_{icono}", f"5_boton_{icono}", "rosa_bajito", rbt, disco_b, np.where(icm, ztop - INLAY, ztop), z0, parado=False)
+    cuerpo(f"boton_{icono}", f"5_boton_{icono}", "rosa_bajito", rbt, disco_b, np.where(icm, ztop - INLAY, ztop),
+           np.where((rbt.X - x) ** 2 + (rbt.Y - BTN_Y) ** 2 <= (25.6 / 2) ** 2, z0 + 1.4, z0), parado=False)  # hueco Ø25.6 × 1.4 para el tag NFC (abajo)
     cuerpo(f"boton_{icono}_icono", f"5_boton_{icono}", "blanco", rbt, icm, ztop, ztop - INLAY, parado=False)
     rc = R.Rejilla(-CUBO_W / 2 - 1, CUBO_W / 2 + 1, -1, CUBO_H + 1, res=0.06)
     cubo = rc.rect_redondeado(-CUBO_W / 2, CUBO_W / 2, 0, CUBO_H, 2.5)
