@@ -1,0 +1,49 @@
+{
+ "choques_mm2": {
+  "sol × estrella_1": 0.0,
+  "sol × estrella_2": 0.0,
+  "sol × estrella_3": 0.0,
+  "sol × rama_izq": 0.0,
+  "sol × rama_der": 0.0,
+  "estrella_1 × estrella_2": 0.0,
+  "estrella_1 × estrella_3": 0.0,
+  "estrella_1 × rama_izq": 0.0,
+  "estrella_1 × rama_der": 0.0,
+  "estrella_2 × estrella_3": 0.0,
+  "estrella_2 × rama_izq": 0.0,
+  "estrella_2 × rama_der": 0.0,
+  "estrella_3 × rama_izq": 0.0,
+  "estrella_3 × rama_der": 0.0,
+  "rama_izq × rama_der": 0.0
+ },
+ "apoyos": {
+  "sol": "pernos",
+  "estrella_1": "perno",
+  "estrella_2": "perno",
+  "estrella_3": "perno",
+  "rama_izq": "lengüeta",
+  "rama_der": "lengüeta"
+ },
+ "pernos_panel": [
+  {
+   "x": -0.0,
+   "y": 147.1,
+   "d": 3.0
+  },
+  {
+   "x": -48.5,
+   "y": 128.4,
+   "d": 1.6
+  },
+  {
+   "x": 46.2,
+   "y": 132.7,
+   "d": 1.6
+  },
+  {
+   "x": 26.0,
+   "y": 150.3,
+   "d": 1.6
+  }
+ ]
+}
