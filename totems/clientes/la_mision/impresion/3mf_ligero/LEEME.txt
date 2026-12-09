@@ -7,7 +7,7 @@ Estos reemplazan a los del 3 de diciembre (esos pesaban hasta 168 MB y la app de
 
 placa_1.3mf                    panel
 placa_2.3mf                    pinos, rodaja y hojas
-placa_3.3mf                    base (toda verde) + plaquita "ACERCA TU CELULAR"
-                               Ranura 1 verde, ranura 2 blanco. La plaquita va boca abajo (cara lisa).
-                               Al terminar, métela en el hueco de la rampa con una gotita de pegamento.
+placa_3.3mf                    base (verde) + frente "ACERCA TU CELULAR" (verde con letras blancas en relieve)
+                               Ranura 1 verde, ranura 2 blanco. El frente se imprime acostado boca arriba.
+                               Se mete en la rampa de la base: entra en 3 pernos y queda al ras.
 placa_4_botones_con_nfc.3mf    botones y cubos. PAUSA a 2.2 mm: mete el NFC de 25 mm en cada botón y dale continuar.

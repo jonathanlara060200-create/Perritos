@@ -22,5 +22,7 @@ Proyecto de exhibidores impresos en 3D (Creality SparkX i7 + CFS Lite).
 ### La Misión · 9-dic-2026
 - 3MF ligeros (`impresion/3mf_ligero/`, `aligerar_3mf.py`) y sin colores guardados (`quitar_colores_3mf.py`):
   la app de Creality del celular no abría los archivos con basematerials. Probado por el dueño (pruebas A–J).
-- "ACERCA TU CELULAR" ahora es una plaquita aparte (100 × 15.1 × 2 mm, verde con letras blancas de 0.8 mm),
-  impresa boca abajo y metida en un hueco de la rampa de la base (`plaquita_acerca.py`). Aprobado por el dueño.
+- "ACERCA TU CELULAR": el dueño no quiso la plaquita incrustada (se veía "cortada y pegada"). Elegido: se queda
+  la rampa y su frente es una pieza aparte (148 × 15.5 × 2.4 mm, verde, letras blancas en relieve de 1.2 mm), que
+  se imprime acostada boca arriba y encaja en 3 pernos Ø4 de la base (`acerca_panel.py`). Boca abajo no se puede
+  con letras en relieve (necesitaría soportes).
