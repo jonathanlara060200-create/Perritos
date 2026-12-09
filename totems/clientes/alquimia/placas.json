@@ -41,5 +41,21 @@
    "1": "rosa_bajito",
    "2": "blanco"
   }
- }
+ },
+ "boca_abajo": [
+  "1_panel",
+  "2_sol",
+  "3_estrella_1",
+  "3_estrella_2",
+  "3_estrella_3",
+  "3_rama_izq",
+  "3_rama_der",
+  "5_boton_whatsapp",
+  "5_boton_instagram",
+  "5_boton_resenas",
+  "6_cubo_whatsapp",
+  "6_cubo_instagram",
+  "6_cubo_resenas"
+ ],
+ "_nota_boca_abajo": "Estas piezas se imprimen con la cara al frente sobre la cama (acabado liso de la placa). La base va boca arriba por su rampa."
 }

@@ -44,11 +44,11 @@ ALTO_BASE, SLOT_DEPTH = 20.0, 10.0
 PANEL_T = 6.0
 ARCO_C, ARCO_R = (0.0, 108.0), 74.0                # arco: centro y radio (148 mm de ancho, arriba llega a 182)
 BORDE = 8.0                                        # marco fucsia
-HUNDIDO = 1.0                                      # el interior queda 1 mm abajo del marco
+HUNDIDO = 0.0                                      # cara plana: el panel se imprime BOCA ABAJO
 TAB_W = 104.0
-WORD_W, WORD_C = 112.0, (0.0, 92.0)                 # "Alquimia"
+WORD_W, WORD_C = 112.0, (0.0, 114.0)                # "Alquimia"
 SOL_W, SOL_C = 48.0, (0.0, 173.0)                  # sol (pieza aparte, rompe el arco)
-RAMA_W, RAMA_C = 19.0, (32.0, 137.0)               # ramitas del logo dentro del panel (±x)
+RAMA_W, RAMA_C = 15.0, (34.0, 145.0)               # ramitas del logo dentro del panel (±x)
 ESTRELLAS = [(148, 11.0), (30, 10.0), (58, 8.0)]     # (ángulo sobre el arco, radio) estrellas amarillas
 RAMA3D_ALTO, RAMA3D_X = 66.0, 70.0                 # ramitas 3D paradas en la base (±x)
 BASE_W, BASE_Y0, BASE_Y1 = 176.0, -62.0, 14.0
@@ -58,6 +58,8 @@ BTN_ALTO = BTN_HUECO + 3.5
 TAG_D, TAG_PROF = 25.0 + 0.6, 1.0
 BTN_X, BTN_Y = (-52.0, 0.0, 52.0), -30.0
 CUBO_W, CUBO_H, CUBO_T, CUBO_Y = 18.0, 22.0, 8.0, -9.0
+QR_X, QR_Y, QR_LADO, QR_PROF = (-28.0, 28.0), 66.0, 38.4, 1.6   # huecos para placas QR de 38 × 38 mm (IG izq., WA der.)
+R_CANTO = 0.6                                      # orilla de las caras que van sobre la cama (casi recta)
 
 
 def hex2lin(h):
@@ -205,13 +207,13 @@ def rel_palabra(k):
     return x, y, (m["x1"] - m["x0"]) * S
 
 
-# ================================================================ PANEL (pieza 1): fucsia + rosa bajito + blanco
+# ================================================================ PANEL (pieza 1): blanco + rosa bajito (cara plana, BOCA ABAJO)
 rp = R.Rejilla(-78, 78, ALTO_BASE - SLOT_DEPTH - 1, ARCO_C[1] + ARCO_R + 2, res=0.1)
 silueta = arco(rp)
 tab = (np.abs(rp.X) <= TAB_W / 2) & (rp.Y >= ALTO_BASE - SLOT_DEPTH) & (rp.Y <= ALTO_BASE + 1)
 panel = silueta | tab
 interior = rp.offset(silueta, -BORDE)
-pan_top = R.almohada(rp.dist(panel), PANEL_T, 1.2)
+pan_top = R.almohada(rp.dist(panel), PANEL_T, R_CANTO)
 in_top = pan_top - HUNDIDO
 # logo (tal cual del archivo)
 palabra = imagen_en(rp, recorte("palabra"), *WORD_C, WORD_W) & interior
@@ -226,8 +228,10 @@ def _caja(m):
 r_izq, r_der = _caja(r_izq), _caja(r_der)
 ramas_p = (imagen_en(rp, r_izq, -RAMA_C[0], RAMA_C[1], RAMA_W) | imagen_en(rp, r_der, RAMA_C[0], RAMA_C[1], RAMA_W)) & interior
 ramas_p = rp.offset(ramas_p, 0.15) & interior                     # tallitos un poco más gruesos
-lema = (texto_espaciado(rp, "EL SECRETO DE", 4.6, 0, Y_LINEA - 11, 1.2, FONT_LEMA)
-        | texto_espaciado(rp, "TU MEJOR VERSIÓN", 4.6, 0, Y_LINEA - 19, 1.0, FONT_LEMA)) & interior
+qr = np.zeros(rp.X.shape, bool)                                      # huecos para las placas QR
+for xq in QR_X:
+    qr |= rp.rect_redondeado(xq - QR_LADO / 2, xq + QR_LADO / 2, QR_Y - QR_LADO / 2, QR_Y + QR_LADO / 2, 1.5)
+lema = np.zeros(rp.X.shape, bool)                                    # sin slogan
 logo_grande = palabra
 logo_chico = limpiar(rp, est_ia | est_ab | lineas | ramas_p | lema, 0.2) & ~logo_grande
 blanco = logo_grande | logo_chico
@@ -272,7 +276,7 @@ def montar(zona, n, sep, diam=3.0):
     """Pernos en la parte de la pieza que se apoya sobre el marco; devuelve los huecos de la pieza."""
     p = elegir_pernos(rl, zona & rl.offset(panel_l, -3.0), n, diam / 2 + 1.5, sep)
     PERNOS.extend((x, y, diam, 1.6) for x, y in p)
-    return circulos(rl, p, diam + AJUSTE)
+    return circulos(rl, p, diam)                                      # el perno sale de la pieza y entra al panel
 
 
 h_sol = montar(sol, 2, 5.5)
@@ -281,27 +285,29 @@ h_r3 = [montar(rama3_i, 1, 99, 2.0), montar(rama3_d, 1, 99, 2.0)]
 
 # ================================================================ construir: panel
 # colores del taller: cuerpo blanco, marco y logo en rosa bajito (solo la capa de arriba)
-pernos_m = circulos(rp, [(x, y) for x, y, _, _ in PERNOS], 3.4)
-marco = silueta & ~interior & ~pernos_m
-logo = blanco                                                         # (máscara del logo)
-pan_body = np.where(marco, pan_top - INLAY, np.where(interior, np.where(logo, in_top - INLAY, in_top), pan_top))
-pan_body_p = pan_body.copy()
+huecos = np.zeros(rp.X.shape, bool)
 for x, y, dd, hh in PERNOS:
-    pan_body_p = np.where((rp.X - x) ** 2 + (rp.Y - y) ** 2 <= (dd / 2) ** 2, PANEL_T + hh, pan_body_p)
+    huecos |= (rp.X - x) ** 2 + (rp.Y - y) ** 2 <= ((dd + AJUSTE) / 2) ** 2
+sin_color = rp.offset(huecos | qr, 0.6)
+marco = silueta & ~interior & ~sin_color
+logo_grande &= ~sin_color; logo_chico &= ~sin_color
+logo = logo_grande | logo_chico
+pan_body = np.where(marco, pan_top - INLAY, np.where(interior, np.where(logo, in_top - INLAY, in_top), pan_top))
+pan_body_p = np.where(huecos, PANEL_T - 1.8, np.where(qr, PANEL_T - QR_PROF, pan_body))
 pan_bot = np.where(espalda, 0.6, 0.0)
 cuerpo("panel", "1_panel", "blanco", rp, panel, pan_body_p, pan_bot, back_y=PANEL_T, suave=0.8)
 cuerpo("panel_marco", "1_panel", "rosa_bajito", rp, marco, pan_top, pan_top - INLAY, back_y=PANEL_T, suave=0.6)
-cuerpo("panel_logo", "1_panel", "rosa_bajito", rp, logo_grande, in_top + R.almohada(rp.dist(logo_grande), 1.4, 0.5), in_top - INLAY, back_y=PANEL_T, suave=0.6)
-cuerpo("panel_logo_chico", "1_panel", "rosa_bajito", rp, logo_chico, in_top + 0.6, in_top - INLAY, back_y=PANEL_T, suave=0.3)
+cuerpo("panel_logo", "1_panel", "rosa_bajito", rp, logo_grande, in_top, in_top - INLAY, back_y=PANEL_T, suave=0.6)
+cuerpo("panel_logo_chico", "1_panel", "rosa_bajito", rp, logo_chico, in_top, in_top - INLAY, back_y=PANEL_T, suave=0.3)
 cuerpo("panel_espalda_texto", "1_panel", "rosa_bajito", rp, espalda, 0.6 + 0 * pan_top, 0.0, back_y=PANEL_T, suave=0.4)
 
 # ================================================================ construir: piezas al frente
-sol_top = R.almohada(rl.dist(sol), 4.0, 0.8)
-cuerpo("sol", "2_sol", "amarillo_pastel", rl, sol, np.where(sol_grabado, sol_top - 0.8, sol_top), np.where(h_sol, 1.8, 0.0), suave=0.6)
+sol_top = R.almohada(rl.dist(sol), 4.0, R_CANTO)
+cuerpo("sol", "2_sol", "amarillo_pastel", rl, sol, np.where(sol_grabado, sol_top - 0.8, sol_top), np.where(h_sol, -1.6, 0.0), suave=0.6)
 for i, (e, h) in enumerate(zip(est_list, h_est)):
-    cuerpo(f"estrella_{i+1}", f"3_estrella_{i+1}", "amarillo_pastel", rl, e, R.almohada(rl.dist(e), 3.5, 1.0, 0.6), np.where(h, 1.6, 0.0), suave=0.6)
+    cuerpo(f"estrella_{i+1}", f"3_estrella_{i+1}", "amarillo_pastel", rl, e, R.almohada(rl.dist(e), 3.5, R_CANTO), np.where(h, -1.6, 0.0), suave=0.6)
 for nombre, m, lg, h in (("rama_izq", rama3_i, lengs[0], h_r3[0]), ("rama_der", rama3_d, lengs[1], h_r3[1])):
-    cuerpo(nombre, f"3_{nombre}", "rosa_bajito", rl, m | lg, R.almohada(rl.dist(m | lg), 4.0, 1.0, 0.5), np.where(h, 1.6, 0.0), suave=0.6)
+    cuerpo(nombre, f"3_{nombre}", "rosa_bajito", rl, m | lg, R.almohada(rl.dist(m | lg), 4.0, R_CANTO), np.where(h, -1.6, 0.0), suave=0.6)
 
 # ================================================================ BASE (pieza 4), botones (5) y tarjetitas (6)
 rb = R.Rejilla(-BASE_W / 2 - 1, BASE_W / 2 + 1, BASE_Y0 - 1, BASE_Y1 + 1, res=0.15)
@@ -353,7 +359,7 @@ for icono, x in zip(("whatsapp", "instagram", "resenas"), BTN_X):
     rbt = R.Rejilla(x - 17, x + 17, BTN_Y - 17, BTN_Y + 17, res=0.08)
     disco_b = (rbt.X - x) ** 2 + (rbt.Y - BTN_Y) ** 2 <= (BTN_D / 2) ** 2
     z0 = ALTO_BASE - BTN_HUECO
-    ztop = z0 + R.almohada(rbt.dist(disco_b), BTN_ALTO, 1.4, 0.4)
+    ztop = z0 + R.almohada(rbt.dist(disco_b), BTN_ALTO, R_CANTO)
     lado = int(round(18.0 / rbt.res)); ic = icono_mascara(icono, lado)
     icm = np.zeros_like(disco_b); r0 = int(round((rbt.y1 - BTN_Y) / rbt.res)) - lado // 2; c0 = int(round((x - rbt.x0) / rbt.res)) - lado // 2
     icm[r0:r0 + lado, c0:c0 + lado] = ic; icm &= rbt.offset(disco_b, -2.0)
@@ -365,7 +371,7 @@ for icono, x in zip(("whatsapp", "instagram", "resenas"), BTN_X):
     icm_c = np.zeros_like(cubo); rr0 = int(round((rc.y1 - (3.0 + 12.0 / 2 + 3.5)) / rc.res)) - lado_c // 2
     cc0 = int(round((0 - rc.x0) / rc.res)) - lado_c // 2
     icm_c[rr0:rr0 + lado_c, cc0:cc0 + lado_c] = icc; icm_c &= rc.offset(cubo, -1.5)
-    ctop = R.almohada(rc.dist(cubo), CUBO_T, 1.2)
+    ctop = R.almohada(rc.dist(cubo), CUBO_T, R_CANTO)
     ob = cuerpo(f"cubo_{icono}", f"6_cubo_{icono}", "blanco", rc, cubo, np.where(icm_c, ctop - INLAY, ctop), 0.0, parado=True)
     ob2 = cuerpo(f"cubo_{icono}_icono", f"6_cubo_{icono}", "rosa_bajito", rc, icm_c, ctop, ctop - INLAY, parado=True)
     for o in (ob, ob2):

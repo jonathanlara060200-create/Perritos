@@ -53,6 +53,8 @@ def exportar(obs, ruta, matriz):
         ob.matrix_world = guard[ob.name]
 
 
+# piezas que se imprimen BOCA ABAJO (cara al frente sobre la cama: mejor acabado). Se listan en placas.json → "boca_abajo"
+BOCA_ABAJO = set(json.load(open(HERE / "placas.json")).get("boca_abajo", [])) if (HERE / "placas.json").exists() else set()
 resumen = {}
 for pieza, obs in sorted(piezas.items()):
     # caja de la pieza en coordenadas locales (las piezas planas están modeladas acostadas)
@@ -61,11 +63,13 @@ for pieza, obs in sorted(piezas.items()):
     mx = mathutils.Vector((max(v.x for v in vs), max(v.y for v in vs), max(v.z for v in vs)))
     centro = (mn + mx) / 2
     m = mathutils.Matrix.Translation((-centro.x, -centro.y, -mn.z))   # centrada y apoyada en la cama
+    if pieza in BOCA_ABAJO:   # volteada 180° sobre X: la cara al frente queda pegada a la cama
+        m = mathutils.Matrix.Translation((-centro.x, centro.y, mx.z)) @ mathutils.Matrix.Rotation(math.pi, 4, "X")
     d = OUT / "stl" / pieza; d.mkdir(exist_ok=True)
     for ob in obs:
         exportar([ob], d / f"{pieza}__{color_de.get(ob.name, 'x')}__{ob.name}.stl", m)
     resumen[pieza] = dict(caja_mm=[round(mx.x - mn.x, 1), round(mx.y - mn.y, 1), round(mx.z - mn.z, 1)],
-                          colores=sorted({color_de.get(ob.name) for ob in obs}),
+                          colores=sorted({color_de.get(ob.name) for ob in obs}), boca_abajo=pieza in BOCA_ABAJO,
                           objetos=[ob.name for ob in obs])
 
 # ensamble completo (posiciones reales)
