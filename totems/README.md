@@ -26,3 +26,7 @@ Proyecto de exhibidores impresos en 3D (Creality SparkX i7 + CFS Lite).
   la rampa y su frente es una pieza aparte (148 × 15.5 × 2.4 mm, verde, letras blancas en relieve de 1.2 mm), que
   se imprime acostada boca arriba y encaja en 3 pernos Ø4 de la base (`acerca_panel.py`). Boca abajo no se puede
   con letras en relieve (necesitaría soportes).
+
+### Alquimia · 10-dic-2026
+- Archivos de impresión: `impresion/3mf_ligero` (celular), `impresion/3mf_pc_colores` (PC, detalle completo con colores; `exportar_3mf.py --colores`).
+- Base: "ACERCA TU CELULAR ✦" ya no va escalonada; es una banda aparte rosa bajito con letras blancas en relieve que entra en 3 pernos de la rampa (como La Misión). Script: `clientes/alquimia/acerca_banda.py` → `impresion/banda/`.

@@ -1,0 +1,15 @@
+ALQUIMIA · placa 3: base + banda "ACERCA TU CELULAR ✦" (10-dic-2026)
+
+Igual que la de La Misión: las letras ya no van escalonadas en la base. Ahora son una BANDA aparte
+que se instala en la rampa de enfrente.
+
+placa_3_pc_colores.3mf   para Creality Print en la PC (ya trae los colores)
+placa_3_celular.3mf      para la app del celular (sin colores guardados, mismas ranuras)
+stl/                     base__blanco, banda__rosa_bajito, letras__blanco
+
+Ranura 1 blanco · ranura 2 rosa bajito
+- Base: blanca, boca arriba. Mantiene los huecos de botones, tags, cubos, panel y ramitas tal cual.
+  En la rampa tiene un hueco de 2.4 mm con 3 pernos (Ø4 mm).
+- Banda: rosa bajito, 152 × 15.5 × 2.4 mm, con letras y destello blancos en relieve de 1.2 mm.
+  Se imprime ACOSTADA BOCA ARRIBA (letras hacia arriba): salen nítidas, sin soportes.
+  Atrás tiene 3 agujeros: entra en los pernos y queda al ras. Si queda floja, una gotita de pegamento.
