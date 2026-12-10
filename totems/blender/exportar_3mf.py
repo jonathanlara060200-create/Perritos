@@ -6,6 +6,7 @@ Lee impresion/stl/<pieza>/*.stl y impresion/placas.json. Escribe impresion/3mf/p
 Cada pieza es UN objeto con varias partes (una por color). Cada parte lleva:
 - su ranura del CFS (metadata "extruder" en Metadata/model_settings.config, formato OrcaSlicer/Creality Print)
 - SIN colores guardados (basematerials): la app de Creality del celular no abre 3MF que los traen.
+  Con --colores sí los guarda (para Creality Print en la PC) y escribe en impresion/3mf_pc_colores/.
 """
 import json
 import pathlib
@@ -15,9 +16,11 @@ import numpy as np
 import trimesh
 
 import sys
-HERE = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else pathlib.Path(__file__).parent
+COLORES = "--colores" in sys.argv   # versión PC: guarda los colores (basematerials); la app del celular NO abre esa versión
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+HERE = pathlib.Path(ARGS[0]).resolve() if ARGS else pathlib.Path(__file__).parent
 IMP = HERE / "impresion"
-OUT = IMP / "3mf"; OUT.mkdir(exist_ok=True)
+OUT = IMP / ("3mf_pc_colores" if COLORES else "3mf"); OUT.mkdir(exist_ok=True)
 PL = json.load(open(IMP / "placas.json"))
 FIL = dict(azul_cielo="#9FCBEA", rosa_bajito="#F6B7C9", morado="#9B7BC4", amarillo_pastel="#F7E39A",
            negro="#222222", blanco="#FFFFFF", beige="#E9D8BC", gris="#9A9A9A", rojo="#C8302E", verde="#2E7D46",
@@ -68,12 +71,15 @@ def placa(n, info):
 
     colores = [info["ranuras_cfs"][k] for k in sorted(info["ranuras_cfs"], key=int)]
     res, build, cfg_obj = [], [], []
+    if COLORES:
+        res.append('<basematerials id="1">' + "".join(f'<base name="{c}" displaycolor="{FIL[c]}FF"/>' for c in colores) + "</basematerials>")
     oid = 2
     for i, pz in enumerate(piezas):
         comp_ids, cfg_parts = [], []
         for nombre_parte, color, m in pz["partes"]:
             mm = m.copy(); mm.apply_translation([-pz["centro"][0], -pz["centro"][1], -pz["zmin"]])
-            res.append(f'<object id="{oid}" type="model" name="{nombre_parte}">{malla_xml(mm)}</object>')
+            mat = f' pid="1" pindex="{colores.index(color)}"' if COLORES else ""
+            res.append(f'<object id="{oid}" type="model"{mat} name="{nombre_parte}">{malla_xml(mm)}</object>')
             comp_ids.append(oid)
             cfg_parts.append(f'<part id="{oid}" subtype="normal_part"><metadata key="name" value="{nombre_parte}"/>'
                              f'<metadata key="extruder" value="{ranura[color]}"/></part>')

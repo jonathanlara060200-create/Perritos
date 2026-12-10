@@ -1,0 +1,15 @@
+ALQUIMIA · archivos COMPLETOS para la PC (Creality Print en computadora) · 10-dic-2026
+
+Detalle completo (sin aligerar) y con los colores guardados: al abrirlos ya ves cada parte de su color.
+OJO: estos 3MF son para la PC. La app del celular no abre 3MF con colores guardados; para el celular usa los "ligeros".
+
+3mf_pc_colores/   un archivo por placa, piezas acomodadas, color y ranura del CFS ya puestos
+stl_completo/     un STL por pieza y por color (el color va en el nombre). Si los cargas juntos quedan en su lugar.
+
+placa_1   panel en arco                Ranura 1 blanco · ranura 2 rosa bajito     (boca abajo)
+placa_2   sol, 3 estrellas, 2 ramitas  Ranura 1 amarillo pastel · ranura 2 rosa bajito
+placa_3   base "ACERCA TU CELULAR"     Ranura 1 blanco · ranura 2 rosa bajito     (boca arriba)
+placa_4   3 botones + 3 cubos          Ranura 1 rosa bajito · ranura 2 blanco
+
+Botones NFC: hueco Ø25.6 mm por atrás; al terminar pega el tag de 25 mm. Sin pausas.
+Todas las mallas cerradas (no deben pedir "reparar").
