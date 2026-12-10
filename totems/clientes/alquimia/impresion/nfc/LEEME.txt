@@ -1,0 +1,13 @@
+ALQUIMIA · placa 4: botones NFC + cubos (10-dic-2026) · para mandar desde el CELULAR
+
+placa_4_botones_con_nfc.3mf
+- Botones MACIZOS (ya no tienen el hueco abierto atrás).
+- Cada botón trae adentro una cavidad cerrada Ø25.6 × 1.2 mm, a 0.8 mm de la cara (el NFC lee bien).
+- Salen boca abajo: el ícono va pegado a la cama (cara lisa).
+- Colores: ranura 1 ROSA BAJITO · ranura 2 BLANCO
+  (botón rosa con ícono blanco; cubo blanco con ícono rosa).
+
+PAUSA a 2.2 mm (ya viene puesta):
+  1. La impresora se detiene sola.
+  2. Mete un NFC de 25 mm en el hueco de cada botón (3 en total), bien planito.
+  3. Dale continuar: la impresora tapa el hueco y el tag queda sellado adentro.

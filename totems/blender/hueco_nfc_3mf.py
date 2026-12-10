@@ -6,6 +6,7 @@
 - Lo demás del archivo (colores/extrusores, placas, ajustes del laminador) no se toca.
 
 Uso:  python3 totems/blender/hueco_nfc_3mf.py entrada.3mf salida.3mf [--diam 25.6] [--prof 1.4] [--no-voltear]
+      [--rellenar --encerrado 1.2 --piso 0.8]   botón macizo con cavidad cerrada + pausa para meter el tag
 """
 import argparse, io, re, sys, zipfile
 import numpy as np
@@ -19,6 +20,7 @@ ap.add_argument("entrada"); ap.add_argument("salida")
 ap.add_argument("--diam", type=float, default=25.6); ap.add_argument("--prof", type=float, default=1.4)
 ap.add_argument("--no-voltear", action="store_true")
 ap.add_argument("--encerrado", type=float, default=None, help="hueco CERRADO de esta altura (mm) a --piso de la cara: el tag se mete con una pausa")
+ap.add_argument("--rellenar", action="store_true", help="primero rellena el botón (tapa huecos viejos del tag) y luego hace el hueco nuevo")
 ap.add_argument("--piso", type=float, default=None, help="deja el tag a esta distancia (mm) de la cara del ícono: hueco hondo desde atrás")
 a = ap.parse_args()
 
@@ -82,7 +84,13 @@ for gid, gname, partes in grupos:
         zc = z0 if icono_arriba else z1 - a.prof                   # el hueco va en la cara contraria al ícono
         cil = mf.Manifold.cylinder(a.prof + 1.0, a.diam / 2, a.diam / 2, circular_segments=160)
         cil = cil.translate([cx - off[0], cy - off[1], (zc - (1.0 if icono_arriba else 0.0)) - off[2]])
-    res = (a_manifold(v, t) - cil).to_mesh()
+    cuerpo = a_manifold(v, t)
+    if a.rellenar:                                                 # tapa el hueco viejo: cilindro grande recortado a la silueta del botón
+        tapa = mf.Manifold.cylinder(z1 - z0 + 2, a.diam / 2 + 0.6, a.diam / 2 + 0.6, circular_segments=160)
+        tapa = tapa.translate([cx - off[0], cy - off[1], z0 - 1 - off[2]])
+        cuerpo = cuerpo + (tapa ^ cuerpo.hull())
+        print(f"   relleno: volumen {vols[i_c]:.0f} → {cuerpo.volume():.0f} mm³")
+    res = (cuerpo - cil).to_mesh()
     vn = np.asarray(res.vert_properties)[:, :3].astype(float); tn = np.asarray(res.tri_verts).astype(np.int64)
     if mf.Manifold(res).volume() <= 0.2 * vols[i_c]:
         sys.exit(f"el resultado del botón {gname or gid} salió mal; no escribo nada")
