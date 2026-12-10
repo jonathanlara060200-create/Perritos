@@ -111,6 +111,10 @@ def placa(n, info):
     with zipfile.ZipFile(ruta, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("[Content_Types].xml", tipos); z.writestr("_rels/.rels", rels)
         z.writestr("3D/3dmodel.model", modelo); z.writestr("Metadata/model_settings.config", config)
+        # lista de filamentos con su color: así la app del celular muestra cada parte de su color (prueba K, 10-dic)
+        z.writestr("Metadata/project_settings.config", json.dumps({"filament_colour": [FIL[c] for c in colores],
+                   "extruder_colour": [FIL[c] for c in colores], "filament_type": ["PLA"] * len(colores),
+                   "filament_settings_id": ["Generic PLA"] * len(colores), "filament_vendor": ["Generic"] * len(colores)}, indent=1))
     # verificación: se vuelve a leer y se cuentan objetos
     sc = trimesh.load(ruta)
     n_geo = len(sc.geometry) if hasattr(sc, "geometry") else 1

@@ -30,3 +30,5 @@ Proyecto de exhibidores impresos en 3D (Creality SparkX i7 + CFS Lite).
 ### Alquimia · 10-dic-2026
 - Archivos de impresión: `impresion/3mf_ligero` (celular), `impresion/3mf_pc_colores` (PC, detalle completo con colores; `exportar_3mf.py --colores`).
 - Base: "ACERCA TU CELULAR ✦" ya no va escalonada; es una banda aparte rosa bajito con letras blancas en relieve que entra en 3 pernos de la rampa (como La Misión). Script: `clientes/alquimia/acerca_banda.py` → `impresion/banda/`.
+- 10-dic: la app del celular mostraba todo de un color. Solución probada (prueba K): agregar `Metadata/project_settings.config` con `filament_colour` por ranura (sin basematerials). `exportar_3mf.py` ya lo escribe; para archivos sueltos: `blender/colores_celular_3mf.py archivo.3mf color1 color2 ...`. Aplicado a Alquimia y La Misión. Pintado por triángulo (prueba M) NO jala.
+- Alquimia placa 4: botones macizos con cavidad NFC cerrada (0.8–2.0 mm) y pausa a 2.2 mm (`hueco_nfc_3mf.py --rellenar --encerrado 1.2 --piso 0.8`). Paquete final del celular: `clientes/alquimia/impresion/celular_final/`.
