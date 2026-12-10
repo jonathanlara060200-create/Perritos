@@ -1,0 +1,283 @@
+{
+ "piezas": {
+  "1_panel": {
+   "caja_mm": [
+    148.0,
+    172.0,
+    6.0
+   ],
+   "colores": [
+    "blanco",
+    "rosa_bajito"
+   ],
+   "boca_abajo": true,
+   "objetos": [
+    "panel",
+    "panel_marco",
+    "panel_logo",
+    "panel_logo_chico",
+    "panel_espalda_texto"
+   ]
+  },
+  "2_sol": {
+   "caja_mm": [
+    46.5,
+    45.7,
+    5.6
+   ],
+   "colores": [
+    "amarillo_pastel"
+   ],
+   "boca_abajo": true,
+   "objetos": [
+    "sol"
+   ]
+  },
+  "3_estrella_1": {
+   "caja_mm": [
+    22.0,
+    23.8,
+    5.1
+   ],
+   "colores": [
+    "amarillo_pastel"
+   ],
+   "boca_abajo": true,
+   "objetos": [
+    "estrella_1"
+   ]
+  },
+  "3_estrella_2": {
+   "caja_mm": [
+    19.9,
+    21.7,
+    5.1
+   ],
+   "colores": [
+    "amarillo_pastel"
+   ],
+   "boca_abajo": true,
+   "objetos": [
+    "estrella_2"
+   ]
+  },
+  "3_estrella_3": {
+   "caja_mm": [
+    16.0,
+    17.3,
+    5.1
+   ],
+   "colores": [
+    "amarillo_pastel"
+   ],
+   "boca_abajo": true,
+   "objetos": [
+    "estrella_3"
+   ]
+  },
+  "3_rama_der": {
+   "caja_mm": [
+    49.6,
+    73.5,
+    5.6
+   ],
+   "colores": [
+    "rosa_bajito"
+   ],
+   "boca_abajo": true,
+   "objetos": [
+    "rama_der"
+   ]
+  },
+  "3_rama_izq": {
+   "caja_mm": [
+    48.7,
+    72.9,
+    5.6
+   ],
+   "colores": [
+    "rosa_bajito"
+   ],
+   "boca_abajo": true,
+   "objetos": [
+    "rama_izq"
+   ]
+  },
+  "4_base": {
+   "caja_mm": [
+    175.9,
+    75.9,
+    20.0
+   ],
+   "colores": [
+    "blanco",
+    "rosa_bajito"
+   ],
+   "boca_abajo": false,
+   "objetos": [
+    "base",
+    "base_texto"
+   ]
+  },
+  "5_boton_instagram": {
+   "caja_mm": [
+    32.1,
+    32.1,
+    7.5
+   ],
+   "colores": [
+    "blanco",
+    "rosa_bajito"
+   ],
+   "boca_abajo": true,
+   "objetos": [
+    "boton_instagram",
+    "boton_instagram_icono"
+   ]
+  },
+  "5_boton_resenas": {
+   "caja_mm": [
+    32.1,
+    32.1,
+    7.5
+   ],
+   "colores": [
+    "blanco",
+    "rosa_bajito"
+   ],
+   "boca_abajo": true,
+   "objetos": [
+    "boton_resenas",
+    "boton_resenas_icono"
+   ]
+  },
+  "5_boton_whatsapp": {
+   "caja_mm": [
+    32.1,
+    32.1,
+    7.5
+   ],
+   "colores": [
+    "blanco",
+    "rosa_bajito"
+   ],
+   "boca_abajo": true,
+   "objetos": [
+    "boton_whatsapp",
+    "boton_whatsapp_icono"
+   ]
+  },
+  "6_cubo_instagram": {
+   "caja_mm": [
+    17.9,
+    22.0,
+    8.0
+   ],
+   "colores": [
+    "blanco",
+    "rosa_bajito"
+   ],
+   "boca_abajo": true,
+   "objetos": [
+    "cubo_instagram",
+    "cubo_instagram_icono"
+   ]
+  },
+  "6_cubo_resenas": {
+   "caja_mm": [
+    17.9,
+    22.0,
+    8.0
+   ],
+   "colores": [
+    "blanco",
+    "rosa_bajito"
+   ],
+   "boca_abajo": true,
+   "objetos": [
+    "cubo_resenas",
+    "cubo_resenas_icono"
+   ]
+  },
+  "6_cubo_whatsapp": {
+   "caja_mm": [
+    17.9,
+    22.0,
+    8.0
+   ],
+   "colores": [
+    "blanco",
+    "rosa_bajito"
+   ],
+   "boca_abajo": true,
+   "objetos": [
+    "cubo_whatsapp",
+    "cubo_whatsapp_icono"
+   ]
+  }
+ },
+ "placas": {
+  "1": {
+   "piezas": [
+    "1_panel"
+   ],
+   "colores": [
+    "blanco",
+    "rosa_bajito"
+   ],
+   "ranuras_cfs": {
+    "1": "blanco",
+    "2": "rosa_bajito"
+   }
+  },
+  "2": {
+   "piezas": [
+    "2_sol",
+    "3_estrella_1",
+    "3_estrella_2",
+    "3_estrella_3",
+    "3_rama_izq",
+    "3_rama_der"
+   ],
+   "colores": [
+    "amarillo_pastel",
+    "rosa_bajito"
+   ],
+   "ranuras_cfs": {
+    "1": "amarillo_pastel",
+    "2": "rosa_bajito"
+   }
+  },
+  "3": {
+   "piezas": [
+    "4_base"
+   ],
+   "colores": [
+    "blanco",
+    "rosa_bajito"
+   ],
+   "ranuras_cfs": {
+    "1": "blanco",
+    "2": "rosa_bajito"
+   }
+  },
+  "4": {
+   "piezas": [
+    "5_boton_whatsapp",
+    "5_boton_instagram",
+    "5_boton_resenas",
+    "6_cubo_whatsapp",
+    "6_cubo_instagram",
+    "6_cubo_resenas"
+   ],
+   "colores": [
+    "blanco",
+    "rosa_bajito"
+   ],
+   "ranuras_cfs": {
+    "1": "rosa_bajito",
+    "2": "blanco"
+   }
+  }
+ }
+}

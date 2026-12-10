@@ -1,0 +1,16 @@
+ALQUIMIA · archivos para imprimir (10-dic-2026)
+
+Dos formas de imprimir (usa UNA):
+A) 3MF (recomendado): ábrelos en Creality Print / la app. Ya traen cada pieza acomodada y su ranura del CFS.
+B) STL: una pieza por color. Si los cargas juntos quedan en su lugar; el nombre dice el color.
+
+Todas las mallas están cerradas (no deben pedir "reparar").
+
+placa_1   panel en arco                Ranura 1 blanco · ranura 2 rosa bajito     (boca abajo, cara lisa en la cama)
+placa_2   sol, 3 estrellas, 2 ramitas  Ranura 1 amarillo pastel · ranura 2 rosa bajito
+placa_3   base "ACERCA TU CELULAR"     Ranura 1 blanco · ranura 2 rosa bajito     (boca arriba, por la rampa)
+placa_4   3 botones + 3 cubos          Ranura 1 rosa bajito · ranura 2 blanco
+
+Botones NFC: salen boca abajo con un hueco Ø25.6 mm por atrás. Al terminar pega ahí el tag de 25 mm
+(queda a 0.8 mm de la cara para que lea bien). Sin pausas.
+Orden sugerido: 1 → 2 → 3 → 4
