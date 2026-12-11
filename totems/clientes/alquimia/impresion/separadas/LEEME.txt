@@ -1,0 +1,9 @@
+ALQUIMIA · botones y cuadritos SEPARADOS (para el celular, ya con colores)
+
+placa_4a_botones_con_pausa.3mf   3 botones macizos · ranura 1 rosa bajito · ranura 2 blanco
+  PAUSA a 2.2 mm (ya viene puesta): mete un NFC de 25 mm en el hueco de cada botón,
+  bien planito, y dale continuar. La impresora lo tapa y queda sellado adentro.
+  Salen boca abajo (el ícono pegado a la cama).
+
+placa_4b_cuadritos.3mf           3 cuadritos con ícono · SIN pausa
+  ranura 1 rosa bajito (íconos) · ranura 2 blanco (cuadrito)
