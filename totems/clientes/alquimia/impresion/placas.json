@@ -28,7 +28,7 @@
    "colores": [
     "amarillo_pastel"
    ],
-   "boca_abajo": true,
+   "boca_abajo": false,
    "objetos": [
     "sol"
    ]

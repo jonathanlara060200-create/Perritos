@@ -3,7 +3,11 @@ Ya traen la lista de colores: en la app se ve cada parte de su color.
 
 placa_1_panel.3mf                   ranura 1 blanco · ranura 2 rosa bajito
 placa_2_sol_estrellas_ramitas.3mf   ranura 1 amarillo pastel · ranura 2 rosa bajito
+                                    12-dic: el SOL ahora sale BOCA ARRIBA y sin pernos (pégalo con una gotita)
 placa_3_base_y_banda.3mf            ranura 1 blanco · ranura 2 rosa bajito
                                     banda "ACERCA TU CELULAR ✦" aparte: entra en 3 pernos de la rampa
 placa_4_botones_con_nfc.3mf         ranura 1 rosa bajito · ranura 2 blanco
                                     botones macizos. PAUSA a 2.2 mm: mete un NFC de 25 mm en cada botón y dale continuar.
+
+placa_qr_instagram.3mf              placa QR 38 × 38 mm para el hueco derecho del panel
+                                    ranura 1 blanco · ranura 2 negro · boca abajo (cara lisa en la cama) · sin pausa

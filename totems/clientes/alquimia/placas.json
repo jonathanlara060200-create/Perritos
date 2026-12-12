@@ -44,12 +44,11 @@
  },
  "boca_abajo": [
   "1_panel",
-  "2_sol",
-  "3_estrella_1",
-  "3_estrella_2",
-  "3_estrella_3",
-  "3_rama_izq",
   "3_rama_der",
+  "3_rama_izq",
+  "3_estrella_3",
+  "3_estrella_2",
+  "3_estrella_1",
   "5_boton_whatsapp",
   "5_boton_instagram",
   "5_boton_resenas",
@@ -57,5 +56,5 @@
   "6_cubo_instagram",
   "6_cubo_resenas"
  ],
- "_nota_boca_abajo": "Estas piezas se imprimen con la cara al frente sobre la cama (acabado liso de la placa). La base va boca arriba por su rampa."
+ "_nota_boca_abajo": "Estas piezas se imprimen con la cara al frente sobre la cama (acabado liso de la placa). La base va boca arriba por su rampa. El SOL va BOCA ARRIBA y sin pernos (se pega con una gotita) desde el 12-dic: boca abajo su centro grabado y los cantos redondeados quedaban en el aire y salía con hilos."
 }
