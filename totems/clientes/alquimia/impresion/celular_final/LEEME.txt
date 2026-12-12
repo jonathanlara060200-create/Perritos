@@ -9,5 +9,6 @@ placa_3_base_y_banda.3mf            ranura 1 blanco · ranura 2 rosa bajito
 placa_4_botones_con_nfc.3mf         ranura 1 rosa bajito · ranura 2 blanco
                                     botones macizos. PAUSA a 2.2 mm: mete un NFC de 25 mm en cada botón y dale continuar.
 
-placa_qr_instagram.3mf              placa QR 38 × 38 mm para el hueco derecho del panel
+placa_qr_whatsapp_e_instagram.3mf  las 2 placas QR de 38 × 38 mm (WhatsApp hueco izq., Instagram hueco der.)
+                                    WhatsApp → wa.me/523310098002 · Instagram → alquimia_cosmeticosz
                                     ranura 1 blanco · ranura 2 negro · boca abajo (cara lisa en la cama) · sin pausa
